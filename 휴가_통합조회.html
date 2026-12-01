@@ -36,6 +36,18 @@
     thead th, tbody td { padding: 6px 8px; }
   }
   .wrap { max-width: 640px; margin: 0 auto; }
+
+  /* ---- 상단: 매니저 관리 시스템으로 돌아가기 ---- */
+  .topnav { margin-bottom: 14px; }
+  .backBtn {
+    width: auto; margin: 0; padding: 9px 16px;
+    font-size: 13px; font-weight: 700; border-radius: 12px;
+    background: #fff; color: var(--purple); border: 1.5px solid var(--line);
+    box-shadow: none; display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--sans); cursor: pointer; transition: background .12s;
+  }
+  .backBtn:hover { background: var(--accent-soft); transform: none; box-shadow: none; }
+
   .deco { text-align: center; font-size: 26px; margin-bottom: 2px; }
   h1 { font-size: 22px; font-weight: 800; margin: 0 0 4px; text-align: center; letter-spacing: -.3px; }
   .sub { color: var(--sub); font-size: 13px; margin: 0 0 28px; text-align: center; }
@@ -160,6 +172,8 @@
   button.btn-sub:hover { box-shadow: none; background: var(--accent-soft); }
   .apply-hint { margin-top: 6px; font-size: 12px; color: var(--sub); line-height: 1.5; }
   .apply-err { margin-top: 10px; font-size: 13px; font-weight: 700; color: #C22B2B; line-height: 1.5; white-space: pre-line; }
+  .apply-over { margin-top: 10px; background: #FFF1F1; border: 1.5px solid #F2B8B8; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; color: #B42318; line-height: 1.6; white-space: pre-line; }
+  .apply-over small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; color: #7A2E2E; }
   .apply-sum { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14.5px; line-height: 1.7; font-weight: 700; }
   .apply-sum small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--sub); }
   .apply-done { margin-top: 10px; background: #DDF6E4; border: 1px solid #A9E3BA; border-radius: 16px; padding: 16px; color: #14532D; line-height: 1.6; }
@@ -170,6 +184,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="topnav">
+    <button type="button" class="backBtn" onclick="goHome()">← 매니저 관리 시스템으로 돌아가기</button>
+  </div>
   <div class="deco">🔍</div>
   <h1>휴가 통합 조회</h1>
   <p class="sub">전화번호를 입력하면 잔여일수와 사용 내역을 함께 보여드려요</p>
@@ -186,6 +203,18 @@
 </div>
 
 <script>
+  // 상단 "매니저 관리 시스템으로 돌아가기" 버튼: 이 페이지가 독립된 탭으로 열려 있어도,
+  // 다른 화면(index.html)의 iframe 안에 들어있어도 항상 매니저 관리 시스템 첫 화면으로 돌아갑니다.
+  // window.top을 쓰면 iframe 안에서 실행되더라도 iframe만 바뀌는 게 아니라 브라우저 탭 전체가
+  // index.html로 이동하기 때문에, 중첩된 화면이 남지 않고 깔끔하게 홈으로 돌아갑니다.
+  function goHome() {
+    try {
+      (window.top || window).location.href = 'index.html';
+    } catch (e) {
+      window.location.href = 'index.html';
+    }
+  }
+
   var SHEET_ID = '1X3LpMT3fl7AoIPPPNwces5UK4-uWxEkuDBkRX6BWvAE';
   var GID_INFO = '578655642';   // 사원정보 탭: 잔여 월차/연차 수
   var GID_HISTORY = '628017033'; // 휴가사용내역 탭 (전체 이력)
@@ -732,14 +761,14 @@ function loadAll(callback, onError) {
     return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
-  function applyPanelHtml(name, branch, role, memberId) {
+  function applyPanelHtml(name, branch, role, memberId, mLeft, aLeft) {
     var id = 'ap' + (++applySeq);
     var opts = '';
     LEAVE_TYPES.forEach(function(t) {
       opts += '<option value="' + escAttr(t.value) + '">' + escapeHtml(t.label) + '</option>';
     });
     var h = '<div class="apply" id="' + id + '" data-member="' + escAttr(memberId) + '" data-name="' + escAttr(name) +
-            '" data-branch="' + escAttr(branch || '') + '" data-role="' + escAttr(role || '') +
+            '" data-branch="' + escAttr(branch || '') + '" data-role="' + escAttr(role || '') + '" data-mleft="' + escAttr(mLeft || '') + '" data-aleft="' + escAttr(aLeft || '') +
             '" data-formurl="' + escAttr(buildFormUrl(name, branch, role, memberId)) + '" data-rid="">';
     h += '<button type="button" onclick="applyToggle(\'' + id + '\')" style="background:linear-gradient(135deg,var(--pink),var(--purple)); border-color:var(--warn);">🌼 휴가 신청하기</button>';
 
@@ -820,6 +849,9 @@ function loadAll(callback, onError) {
     var h = '<div class="apply-sum">📅 기간 ' + escapeHtml(fmtPeriod(s, e)) + '<br>🏷 종류 ' + escapeHtml(leaveTypeOf(v.type).label) +
             (v.half ? '<br>⏰ ' + partLabel(v.part) : '') +
             '<br>🗓 평일 기준 ' + est + '일<small>공휴일은 접수할 때 자동으로 제외돼요.</small>';
+    var rootR = document.getElementById(id);
+    var leftTxt = v.type === '월차' ? rootR.getAttribute('data-mleft') : (v.type === '연차' ? rootR.getAttribute('data-aleft') : '');
+    if (leftTxt !== '' && leftTxt !== null) h += '<small>현재 잔여 ' + escapeHtml(v.type) + ' ' + escapeHtml(String(parseFloat(leftTxt) || 0)) + '일 (잔여보다 많이 신청하면 접수되지 않아요)</small>';
     if (v.note) h += '<small>사유: ' + escapeHtml(v.note) + '</small>';
     h += '</div>';
     h += '<div class="apply-hint" style="margin-top:10px;">내용이 맞으면 “신청 확정”을 눌러주세요.</div>';
@@ -888,6 +920,18 @@ function loadAll(callback, onError) {
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(r) { return r.json(); }).then(function(res) {
       clearTimeout(timer);
+      if (res && !res.ok && res.over) {
+        // 잔여 초과: 시트에 기록되지 않았어요. 수정 버튼으로 돌아가 다시 신청하게 안내합니다.
+        applyBusy[id] = false;
+        root.setAttribute('data-rid', '');
+        goBtn.disabled = true; backBtn.disabled = false;
+        goBtn.textContent = '신청 확정';
+        backBtn.className = '';   // 수정 버튼을 강조
+        var t = String(res.type || v.type);
+        cerr.innerHTML = '<div class="apply-over">⚠ 잔여 ' + escapeHtml(t) + '는 ' + escapeHtml(String(res.left)) + '일인데 ' +
+          escapeHtml(String(res.days)) + '일을 신청하셨어요.<small>신청은 접수되지 않았어요. “수정”을 눌러 기간을 줄이거나 종류를 바꿔서 다시 신청해 주세요.</small></div>';
+        return;
+      }
       if (!res || !res.ok) {
         fail((res && res.error) || '신청을 접수하지 못했어요. 잠시 후 다시 시도해주세요.', true);
         return;
@@ -956,7 +1000,7 @@ function loadAll(callback, onError) {
     }
 
     // 화면 안에서 바로 신청합니다. (접수가 안 될 때만 기존 구글폼 버튼이 대신 나타납니다)
-    html += applyPanelHtml(name, branch, role, memberId);
+    html += applyPanelHtml(name, branch, role, memberId, info[COL_INFO.monthly], info[COL_INFO.annual]);
 
     html += '<div class="section-title">잔여 휴가</div>';
     var hireDate = info[COL_INFO.hireDate] || '';

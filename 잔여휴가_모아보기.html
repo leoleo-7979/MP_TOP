@@ -302,9 +302,10 @@
   function statusText(r) { return isResigned(r) ? '퇴사' : (isResignSoon(r) ? '퇴사예정' : '재직'); }
 
   // ---- 소진 기한 경고 ----
-  // 월차: 입사일 + 1년이 기한 (입사 후 첫 1년 동안만 해당)
-  // 연차: 1년차 이상은 '다음 입사기념일'이 기한 (매년 반복)
-  // 기한까지 60일 이하 & 잔여 1일 이상이면 경고 (31~60일: 주의, 30일 이하: 긴급). 퇴사자는 제외.
+  // 월차: 입사일 + 1년이 기한 (입사 후 첫 1년 동안만 해당, 한 번 지나가면 끝이라 "이미 지난 경우"도 있습니다)
+  // 연차: 1년차 이상은 '다음 입사기념일'이 기한 (매년 반복이라 항상 미래 시점으로 계산됩니다)
+  // 기한까지 60일 이하 남았거나, 기한이 이미 지났는데 잔여가 1일 이상이면 경고.
+  // (31일~60일 전, 또는 기한 경과: 레벨에 따라 주의/긴급. 퇴사자는 제외)
   function addYears_(d, n) {
     var x = new Date(d.getFullYear() + n, d.getMonth(), d.getDate());
     if (x.getMonth() !== d.getMonth()) x = new Date(d.getFullYear() + n, d.getMonth() + 1, 0); // 2/29 → 2/28
@@ -319,9 +320,12 @@
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var oneYear = addYears_(hd, 1), deadline;
     if (kind === 'monthly') {
-      if (today >= oneYear) return null;
+      // 월차 기한은 입사 후 1년 뒤 한 번뿐이라, 그 날짜가 이미 지났어도(= 과거) 계속 경고해야 합니다.
+      // (예전에는 여기서 이미 지난 경우를 걸러내서, 기한이 지났는데 잔여가 남은 사람에게
+      // 경고가 아예 뜨지 않는 문제가 있었습니다.)
       deadline = oneYear;
     } else {
+      // 연차 기한은 매년 반복되므로, 이미 지난 기념일이 아니라 "다음에 돌아올" 기념일을 기한으로 봅니다.
       if (today < oneYear) return null;
       var n = today.getFullYear() - hd.getFullYear();
       deadline = addYears_(hd, n);
@@ -329,13 +333,19 @@
     }
     var dday = Math.round((deadline - today) / 86400000);
     if (dday > 60) return null;
-    return { dday: dday, level: dday <= 30 ? 'urgent' : 'caution' };
+    // dday가 음수면 기한이 이미 지난 것입니다. 이 경우는 항상 가장 급한 단계(urgent)로 표시합니다.
+    return { dday: dday, level: (dday <= 30) ? 'urgent' : 'caution' };
   }
   function warnBadgeHtml(w) {
     if (!w) return '';
-    return ' <span class="expire-badge ' + w.level + '">' + (w.level === 'urgent' ? '⛔' : '⚠') + ' D-' + w.dday + ' 소진 필요</span>';
+    var label = w.dday < 0 ? '기한 경과' : ('D-' + w.dday);
+    return ' <span class="expire-badge ' + w.level + '">' + (w.level === 'urgent' ? '⛔' : '⚠') + ' ' + label + ' 소진 필요</span>';
   }
-  function warnText(w) { return w ? 'D-' + w.dday + (w.level === 'urgent' ? ' (긴급)' : ' (주의)') : ''; }
+  function warnText(w) {
+    if (!w) return '';
+    var label = w.dday < 0 ? '기한 경과' : ('D-' + w.dday);
+    return label + (w.level === 'urgent' ? ' (긴급)' : ' (주의)');
+  }
   var selectedOffices = [];   // 비어 있으면 전체 지점
   var selectedRoles = [];     // 비어 있으면 전체 업무구분
   var selectedStatuses = ['재직', '퇴사예정']; // 비어 있으면 전체 (처음에는 지금과 같은 재직+퇴사예정)
