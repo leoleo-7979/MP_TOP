@@ -2,196 +2,182 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167x167.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a080e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="msapplication-TileImage" content="mstile-150x150.png">
-<meta name="msapplication-TileColor" content="#0a080e">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>휴가 통합 조회</title>
 <style>
   :root {
-    --ink: #4a3f5c;
-    --paper: #fdf6fb;
-    --line: #ecdcf0;
-    --accent: #8e6fc4;
-    --accent-soft: #f1e8fb;
-    --warn: #d6748c;
-    --muted: #8b7f99;
-    --muted2: #c6b6da;
+    --pink: #4419B5;
+    --purple: #7B57E8;
+    --lav: #9B86F2;
+    --peach: #C9BFFF;
+    --ink: #2A2140;
+    --sub: #7A72A0;
+    --paper: #F3F0FF;
+    --line: #E4DBFA;
+    --accent: #7B57E8;
+    --accent-soft: #EFE9FE;
+    --warn: #4419B5;
     --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--paper); color: var(--ink);
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(150deg,#F5F3FF 0%,#EFEAFE 45%,#F7F5FF 100%);
+    background-attachment: fixed;
+    color: var(--ink);
     font-family: var(--sans); padding: 40px 20px 80px;
-    font-size: 16px;
   }
   @media (max-width: 480px) {
-    body { padding: 22px 16px 64px; }
+    body { padding: 26px 14px 60px; }
     .wrap { max-width: 100%; }
     .panel { padding: 18px; }
-    .stat .value { font-size: 21px; }
-    table { font-size: 13.5px; }
-    thead th, tbody td { padding: 8px 10px; }
+    .stat .value { font-size: 19px; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 6px 8px; }
   }
   .wrap { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 24px; font-weight: 800; margin: 0 0 6px; text-align: center; }
-  .sub { color: var(--muted); font-size: 15px; margin: 0 0 28px; text-align: center; }
+  .deco { text-align: center; font-size: 26px; margin-bottom: 2px; }
+  h1 { font-size: 22px; font-weight: 800; margin: 0 0 4px; text-align: center; letter-spacing: -.3px; }
+  .sub { color: var(--sub); font-size: 13px; margin: 0 0 28px; text-align: center; }
   .panel {
-    background: #fff; border: 1px solid var(--line); border-radius: 18px;
-    padding: 24px; box-shadow: 0 3px 12px rgba(142,111,196,0.08);
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    padding: 26px 24px; box-shadow: 0 10px 30px rgba(68,25,181,.16);
   }
   input[type=text] {
-    width: 100%; font-size: 17px; padding: 13px 15px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: #fdf9fe; color: var(--ink);
+    width: 100%; font-size: 16px; padding: 13px 14px;
+    border: 1.5px solid var(--line); border-radius: 14px;
+    background: var(--paper); color: var(--ink); font-family: inherit; transition: .15s;
   }
-  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input[type=text]:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(68,25,181,.15); }
   button {
     width: 100%; margin-top: 10px; font-family: var(--sans);
-    font-size: 16px; font-weight: 700; padding: 13px;
-    border-radius: 999px; border: 1px solid var(--accent);
-    background: var(--accent); color: #fff; cursor: pointer;
+    font-size: 15.5px; font-weight: 800; padding: 14px;
+    border-radius: 16px; border: 0; letter-spacing: .2px;
+    background: linear-gradient(135deg,var(--pink),var(--purple)); color: #fff; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(91,38,217,.35); transition: transform .12s, box-shadow .12s;
   }
-  button:hover { opacity: 0.92; }
-  button:disabled { opacity: 0.6; cursor: default; }
-  .status { font-size: 14px; color: var(--warn); text-align: center; margin-top: 12px; min-height: 18px; word-break: break-word; }
-  .notice { font-size: 12.5px; color: var(--muted2); text-align: center; margin-top: 8px; }
+  button:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(91,38,217,.45); }
+  button:disabled { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+  .status { font-size: 13px; color: #5B4E99; text-align: center; margin-top: 12px; min-height: 18px; white-space: pre-line; word-break: break-word; font-weight: 600; }
+  .notice { font-size: 12px; color: var(--sub); text-align: center; margin-top: 8px; }
 
   .name-header { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 10px; }
-  .name-header .name { font-size: 19px; font-weight: 800; }
-  .name-header .branch { font-size: 13px; color: var(--muted); }
+  .name-header .name { font-size: 18px; font-weight: 800; }
+  .name-header .name::before { content: "💗 "; }
+  .name-header .branch { font-size: 12.5px; color: var(--sub); }
 
-  .section-title { font-size: 13.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin: 22px 0 10px; }
+  .section-title { font-size: 13px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin: 22px 0 10px; }
 
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat {
-    background: var(--accent-soft); border-radius: 10px; padding: 13px; text-align: center;
+    background: linear-gradient(135deg,var(--paper),var(--accent-soft)); border-radius: 14px; padding: 12px; text-align: center;
   }
-  .stat .label { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-  .stat .value { font-size: 24px; font-weight: 800; color: var(--ink); }
-  .meta { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  .stat .label { font-size: 12px; color: var(--purple); font-weight: 700; margin-bottom: 4px; }
+  .stat .value { font-size: 22px; font-weight: 800; color: var(--ink); }
+  .meta { margin-top: 10px; font-size: 12.5px; color: var(--sub); }
 
   .summary-row { display: flex; gap: 10px; }
   .summary {
-    flex: 1; background: #faf3fb; border: 1px solid var(--line); border-radius: 10px; padding: 11px; text-align: center;
+    flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center;
   }
-  .summary .label { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 3px; }
-  .summary .value { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .summary .label { font-size: 11.5px; color: var(--purple); font-weight: 700; margin-bottom: 3px; }
+  .summary .value { font-size: 17px; font-weight: 800; color: var(--ink); }
 
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
   thead th {
-    background: var(--accent-soft); color: var(--accent); text-align: left;
-    padding: 10px 12px; border-bottom: 2px solid var(--accent); font-weight: 700; white-space: nowrap;
+    background: var(--accent-soft); color: var(--purple); text-align: left;
+    padding: 8px 10px; border-bottom: 2px solid var(--lav); font-weight: 700; white-space: nowrap;
   }
-  tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tbody tr:nth-child(even) { background: #faf3fb; }
-  .tag { display: inline-block; padding: 3px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-  .tag-month { background: var(--accent-soft); color: var(--accent); }
-  .tag-annual { background: #fbe4ec; color: var(--warn); }
-  .tag-etc { background: #f0eaf7; color: var(--muted); }
-  .note { color: var(--muted2); font-size: 13px; }
+  tbody td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--paper); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .tag-month { background: #EFE9FE; color: var(--purple); }
+  .tag-annual { background: #EDE4FE; color: var(--pink); }
+  .tag-etc { background: #E4DBFA; color: var(--sub); }
+  .note { color: var(--sub); font-size: 12px; }
   .table-scroll { overflow-x: auto; }
 
-  .updated { text-align: center; font-size: 12.5px; color: var(--muted2); margin-top: 20px; }
-  .empty { color: var(--muted2); font-size: 14.5px; text-align: center; margin-top: 16px; }
+
+  /* ---- 신청 현황 ---- */
+  .badge-new { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:10px; background:var(--pink); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.04em; vertical-align:middle; }
+  .req-list { display:flex; flex-direction:column; gap:10px; }
+  .req-card { border:1px solid var(--line); border-radius:16px; padding:13px 14px; background:#fff; }
+  .req-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .req-date { font-size:14.5px; font-weight:800; color:var(--ink); }
+  .req-sub { margin-top:5px; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); }
+  .req-status { flex:0 0 auto; padding:7px 13px; border-radius:12px; font-size:13px; font-weight:800; white-space:nowrap; }
+  .st-pending { background:#FFF1D6; color:#A5670A; }
+  .st-approved { background:#DDF6E4; color:#1E7A3C; }
+  .st-rejected { background:#FDE1E1; color:#C22B2B; }
+  .req-reason { margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:12px; color:var(--sub); line-height:1.5; }
+
+  /* ---- 휴가 사용 안내 ---- */
+  .leave-guide { margin-top: 12px; background: #FFF6DC; border: 1px solid #F0D98A; border-radius: 14px; padding: 14px 16px; color: #4D3800; }
+  .leave-guide .lg-title { font-size: 14px; font-weight: 800; color: #6B4A00; }
+  .leave-guide .lg-row { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+  .leave-guide .lg-foot { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+  .lg-chip { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fff; border: 1px solid #F0D98A; color: #6B4A00; }
+  .lg-chip.soon { background: #FFE3C4; border-color: #F2B77A; color: #8A3B00; }
+  .lg-chip.ended { background: #ECE8DC; border-color: #D9D2BD; color: #5C5640; }
+  .lg-warn { margin-top: 12px; background: #FDE1E1; border: 1px solid #F3B4B4; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #9B1C1C; font-weight: 700; }
+  .stat.stat-warn { background: #FDE1E1; border: 1px solid #F3B4B4; }
+  .stat.stat-warn .label { color: #C22B2B; }
+  .stat.stat-warn .value { color: #9B1C1C; }
+  .stat .stat-flag { margin-top: 4px; font-size: 11px; font-weight: 800; color: #C22B2B; }
+
+  .updated { text-align: center; font-size: 11.5px; color: var(--sub); margin-top: 20px; }
+  .empty { color: var(--sub); font-size: 13.5px; text-align: center; margin-top: 16px; }
   .divider { border: none; border-top: 1px solid var(--line); margin: 22px 0 0; }
 
-  .back-home {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; box-sizing: border-box;
-    padding: 13px; margin: 0 0 20px;
-    border: 1px solid var(--line); border-radius: 14px;
-    background: #fff; color: var(--accent);
-    font-size: 15px; font-weight: 700; text-decoration: none;
-    box-shadow: 0 3px 10px rgba(142,111,196,0.08);
-  }
-  .back-home:hover { background: var(--accent-soft); }
-
-  /* ---- PC(데스크톱) 화면에서는 더 넓은 레이아웃으로 ---- */
-  @media (min-width: 1024px) {
-    .wrap { max-width: 860px; }
-    h1 { font-size: 32px; }
-    .sub { font-size: 17px; }
-    .panel { padding: 30px; }
-    input[type=text] { font-size: 18px; padding: 15px 17px; }
-    .notice { font-size: 13.5px; }
-    button { font-size: 17px; padding: 15px; }
-    .status { font-size: 15px; }
-    .name-header .name { font-size: 22px; }
-    .name-header .branch { font-size: 14.5px; }
-    .section-title { font-size: 15px; }
-    .stat { padding: 16px; }
-    .stat .label { font-size: 14px; }
-    .stat .value { font-size: 27px; }
-    .meta { font-size: 14.5px; }
-    .summary { padding: 14px; }
-    .summary .label { font-size: 13px; }
-    .summary .value { font-size: 20px; }
-    table { font-size: 15.5px; }
-    thead th, tbody td { padding: 12px 15px; }
-    .tag { font-size: 13.5px; padding: 4px 12px; }
-    .empty { font-size: 15.5px; }
-    .back-home { padding: 14px; border-radius: 14px; font-size: 15.5px; }
+  @media (min-width: 820px) {
+    body { padding: 60px 24px; }
+    .wrap { max-width: 720px; }
+    .deco { font-size: 32px; }
+    h1 { font-size: 27px; }
+    .sub { font-size: 14.5px; margin-bottom: 34px; }
+    .panel { padding: 36px 40px; border-radius: 28px; }
+    input[type=text] { font-size: 16px; padding: 15px 16px; }
+    button { font-size: 16.5px; padding: 16px; }
+    .stat .value { font-size: 25px; }
+    .summary .value { font-size: 19px; }
+    table { font-size: 14px; }
   }
 
-  /* ---- 이름 후보 목록 / 자동완성 ---- */
-  .suggest-box { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; z-index: 50; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 20px rgba(60,40,90,0.15); max-height: 300px; overflow-y: auto; }
-  .sg-item, .cand-item { padding: 10px 14px; cursor: pointer; font-size: 15px; }
-  .sg-item + .sg-item { border-top: 1px solid var(--line); }
-  .sg-item:hover, .cand-item:hover { background: var(--accent-soft); }
-  .sg-meta { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-  .cand-item { border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; background: #fff; }
-  .cand-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700; background: #fbe4ec; color: var(--warn); }
-
-  /* ---- 내 신청 현황 / 반려 알림 팝업 ---- */
-  .req-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; background: #fff; font-size: 14px; }
-  .req-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .req-badge { display: inline-block; padding: 3px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-  .req-wait { background: #f0eaf7; color: var(--muted); }
-  .req-ok { background: #e4f5ea; color: #2f8f55; }
-  .req-no { background: #fbe4ec; color: var(--warn); }
-  .req-reason { margin-top: 6px; font-size: 13.5px; color: var(--warn); line-height: 1.5; white-space: pre-line; word-break: break-all; }
-  .rj-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(40,30,55,0.45); align-items: center; justify-content: center; padding: 20px; }
-  .rj-overlay.open { display: flex; }
-  .rj-modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 460px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(60,40,90,0.25); }
-  .rj-modal h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--warn); }
-  .rj-modal .rj-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
-  .rj-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fdf6fb; }
-  .rj-top { font-size: 14px; font-weight: 700; }
-  .rj-reason { margin-top: 6px; font-size: 14px; line-height: 1.5; white-space: pre-line; word-break: break-all; }
-  .rj-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .rj-actions button { flex: 1; margin-top: 0; }
+  /* ---- 화면에서 휴가 신청 ---- */
+  .apply-box { margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 4px 14px 14px; }
+  .apply-box label { display: block; margin: 12px 0 5px; font-size: 12.5px; font-weight: 800; color: var(--purple); }
+  .apply-box select, .apply-box input[type=date], .apply-box textarea {
+    width: 100%; font-size: 16px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--ink); font-family: inherit;
+  }
+  .apply-box textarea { resize: vertical; min-height: 56px; }
+  .apply-box select:focus, .apply-box input[type=date]:focus, .apply-box textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(68,25,181,.12); }
+  .apply-row { display: flex; gap: 8px; }
+  .apply-row > div { flex: 1; min-width: 0; }
+  .apply-actions { display: flex; gap: 8px; }
+  .apply-actions button { margin-top: 14px; }
+  button.btn-sub { background: #fff; color: var(--purple); border: 1.5px solid var(--line); box-shadow: none; }
+  button.btn-sub:hover { box-shadow: none; background: var(--accent-soft); }
+  .apply-hint { margin-top: 6px; font-size: 12px; color: var(--sub); line-height: 1.5; }
+  .apply-err { margin-top: 10px; font-size: 13px; font-weight: 700; color: #C22B2B; line-height: 1.5; white-space: pre-line; }
+  .apply-sum { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14.5px; line-height: 1.7; font-weight: 700; }
+  .apply-sum small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--sub); }
+  .apply-done { margin-top: 10px; background: #DDF6E4; border: 1px solid #A9E3BA; border-radius: 16px; padding: 16px; color: #14532D; line-height: 1.6; }
+  .apply-done .ad-title { font-size: 15px; font-weight: 800; }
+  .apply-done .ad-msg { margin-top: 8px; font-size: 14.5px; font-weight: 800; }
+  .apply-done .ad-sub { margin-top: 6px; font-size: 12.5px; color: #3F7A55; }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <a class="back-home" href="index.html">‹ 매니저 관리 시스템으로 돌아가기</a>
+  <div class="deco">🔍</div>
   <h1>휴가 통합 조회</h1>
-  <p class="sub">이름 또는 전화번호를 입력하면 잔여일수와 사용 내역을 함께 보여줍니다.</p>
+  <p class="sub">전화번호를 입력하면 잔여일수와 사용 내역을 함께 보여드려요</p>
 
   <div class="panel">
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <label style="flex:1; text-align:center; padding:10px; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-weight:700; background:#fff;"><input type="radio" name="mode" value="active" checked onchange="onModeChange()"> 재직자</label>
-      <label style="flex:1; text-align:center; padding:10px; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-weight:700; background:#fff;"><input type="radio" name="mode" value="resigned" onchange="onModeChange()"> 퇴사자</label>
-    </div>
-    <div style="position:relative;">
-      <input type="text" id="nameInput" placeholder="이름 또는 전화번호 끝 4자리 입력 (예: 홍길동 / 5678)" autocomplete="off">
-      <div id="suggestBox" class="suggest-box"></div>
-    </div>
+    <input type="text" id="nameInput" placeholder="전화번호 입력 (예: 010-1234-5678)" autocomplete="off" inputmode="numeric">
     <div class="notice">※ 프리랜서, 건수제 매니저는 월차/연차가 생성되지 않습니다.</div>
-    <button type="button" id="searchBtn" onclick="doSearch()">조회하기</button>
+    <button type="button" id="searchBtn" onclick="doSearch()">🔍 조회하기</button>
     <div class="status" id="status"></div>
     <div id="results"></div>
   </div>
@@ -199,55 +185,32 @@
   <div class="updated" id="updated"></div>
 </div>
 
-<!-- 반려된 신청이 있을 때 뜨는 알림 팝업 (전화번호로 조회했을 때만) -->
-<div class="rj-overlay" id="rejectPopup">
-  <div class="rj-modal" role="dialog" aria-modal="true" aria-labelledby="rejectPopupTitle">
-    <h2 id="rejectPopupTitle">❌ 휴가 신청이 반려되었습니다</h2>
-    <div class="rj-sub">아래 사유를 확인해주세요. 다시 신청하려면 "휴가 신청하기"에서 구글폼을 새로 작성해주세요.</div>
-    <div id="rejectPopupList"></div>
-    <div class="rj-actions">
-      <button type="button" style="background:#fff; color:var(--accent); border:1px solid var(--accent);" onclick="closeRejectPopup()">나중에</button>
-      <button type="button" id="rejectAckBtn" onclick="ackRejects()">확인했습니다</button>
-    </div>
-  </div>
-</div>
-
 <script>
   var SHEET_ID = '1X3LpMT3fl7AoIPPPNwces5UK4-uWxEkuDBkRX6BWvAE';
   var GID_INFO = '578655642';   // 사원정보 탭: 잔여 월차/연차 수
   var GID_HISTORY = '628017033'; // 휴가사용내역 탭 (전체 이력)
 
-  // 헤더 이름으로 컬럼 위치를 자동으로 찾습니다. 시트에 컬럼이 추가/삭제/이동되어도
-  // 이 코드를 매번 고치지 않도록, 고정된 열 번호 대신 시트의 실제 헤더(항목명)
-  // 텍스트를 기준으로 위치를 찾습니다. 헤더 행 자체도 고정된 행 번호가 아니라,
-  // 아래 HEADER_LABELS 항목들이 가장 많이 일치하는 행을 헤더 행으로 자동 인식합니다.
-  // (참고: 이 시트는 1행이 별도 용도이고, 실제 항목명은 2행에 있습니다.)
-  var HEADER_LABELS = {
-    memberId: '회원번호', branch: '지점', role: '업무구분', name: '직원명',
-    hireDate: '입사일', resignDate: '퇴사일', employmentStatus: '재직상태',
-    phone: '연락처', monthly: '잔여 월차 수', annual: '잔여 연차 수'
+  // Fixed column positions confirmed from screenshots (0-indexed)
+  // 2026-09-21: 사원정보 시트 J열에 "재직상태" 열이 새로 삽입되면서 그 뒤 열들이 한 칸씩
+  // 밀렸습니다. 아래 값은 그 이후 실제 시트 기준으로 다시 맞춘 위치입니다.
+  // 2026-09-23: monthly/annual/warning 열이 한 칸씩 밀린 상태로 남아있던 것을 실제
+  // 시트(양선우, M00081행)와 직접 대조하여 AF/AG/AH로 재수정. (기존 AE/AF/AG는 각각
+  // "연차 갯수"/"잔여 월차 수"/"잔여 연차 수"를 가리키고 있어 한 칸씩 밀려 있었음)
+  var COL_INFO = {
+    memberId: 0,   // A: 회원번호
+    branch: 1,     // B: 지점
+    role: 2,       // C: 업무구분
+    name: 15,      // P: 직원명
+    hireDate: 7,   // H: 입사일
+    resignDate: 8, // I: 퇴사일
+    employmentStatus: 9, // J: 재직상태 (신규 추가된 열)
+    phone: 10,     // K: 연락처
+    phone2: 13,    // N: 건수제/프리랜서 연락처
+    monthly: 31,   // AF: 잔여 월차 수
+    annual: 32,    // AG: 잔여 연차 수
+    warning: 33    // AH: 경고
   };
-  var COL_INFO = null;         // findHeaderRow_()가 채웁니다.
-  var INFO_DATA_START_ROW = 0; // findHeaderRow_()가 채웁니다.
-
-  // rows 안에서 헤더 행을 찾아 { colMap: {필드명: 열 번호}, dataStartRow: 숫자 }를
-  // 반환합니다. HEADER_LABELS 중 절반 이상이 일치하는 첫 번째 행을 헤더 행으로
-  // 인정합니다. 못 찾으면 null을 반환합니다.
-  function findHeaderRow_(rows) {
-    var keys = Object.keys(HEADER_LABELS);
-    var needed = Math.ceil(keys.length / 2);
-    for (var r = 0; r < rows.length; r++) {
-      var row = rows[r];
-      var map = {};
-      var found = 0;
-      keys.forEach(function(key) {
-        var idx = row.indexOf(HEADER_LABELS[key]);
-        if (idx !== -1) { map[key] = idx; found++; }
-      });
-      if (found >= needed) return { colMap: map, dataStartRow: r + 1 };
-    }
-    return null;
-  }
+  var INFO_DATA_START_ROW = 1;
 
   // Google Form prefill config for "휴가 신청하기" — pre-fills 지점/업무구분/성명/회원번호
   // so the manager never has to type (or guess) the internal employee name.
@@ -269,106 +232,189 @@
     return FORM_BASE_URL + '?' + params.join('&');
   }
 
+  // "휴가 신청하기"는 새 탭에서 구글폼을 엽니다. 폼 제출 자체는 다른 탭에서 일어나서 우리 화면이
+  // 직접 알 수는 없지만, 아래 두 신호 중 하나라도 감지되면 자동으로 매니저 업무 시스템 첫 화면으로
+  // 이동시킵니다: (1) 열었던 구글폼 탭이 닫힘, (2) 탭을 닫지 않고 이 화면으로 다시 돌아옴.
+  // visibilitychange만 쓰면 기기/브라우저에 따라 안정적으로 발생하지 않는 경우가 있어,
+  // 팝업 닫힘 감지(더 안정적)를 기본으로 하고 visibilitychange는 보조 신호로 둡니다.
+  var vacationFormOpened = false;
+  var vacationPopup = null;
+  var vacationPollTimer = null;
+
+  function openVacationRequestForm(btn) {
+    var url = btn.getAttribute('data-vac-url');
+    if (!url) return;
+
+    var popup = null;
+    try { popup = window.open(url, '_blank'); } catch (e) { popup = null; }
+    if (!popup) return; // 팝업이 차단된 경우: 별도 처리 없이 둡니다.
+
+    vacationPopup = popup;
+    vacationFormOpened = true;
+
+    if (vacationPollTimer) clearInterval(vacationPollTimer);
+    vacationPollTimer = setInterval(function () {
+      if (!vacationPopup || vacationPopup.closed) {
+        clearInterval(vacationPollTimer);
+        vacationPollTimer = null;
+        if (vacationFormOpened) {
+          vacationFormOpened = false;
+          goHomeAfterVacationForm();
+        }
+      }
+    }, 700);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && vacationFormOpened) {
+      vacationFormOpened = false;
+      if (vacationPollTimer) { clearInterval(vacationPollTimer); vacationPollTimer = null; }
+      goHomeAfterVacationForm();
+    }
+  });
+
+  function goHomeAfterVacationForm() {
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.closeVacation === 'function') {
+        window.parent.closeVacation();
+        return;
+      }
+    } catch (e) { /* 다른 출처(iframe 밖)에서 열린 경우 등은 무시하고 아래 폴백으로 진행 */ }
+    // 매니저 업무 시스템 iframe 밖에서 이 화면이 단독으로 열린 경우를 위한 폴백입니다.
+    window.location.href = 'index.html';
+  }
+
   var COL_HIST = {
     branch: 1, role: 2, name: 3, memberId: 4,
     startDate: 5, endDate: 6, days: 7, type: 8, note: 9
   };
   var HIST_DATA_START_ROW = 1;
 
+  // ---- 휴가 신청 현황 (대기중/승인/반려) ----
+  // 콕콕이 웹앱(Apps Script)의 action=myRequests 를 호출해 "본인 신청 건만" 받아옵니다.
+  // (신청 시트를 공개로 열 필요가 없습니다.) 이 주소는 콕콕이 스크립트를 배포한 웹앱 URL이어야 합니다.
+  var REQUEST_API_URL = 'https://script.google.com/macros/s/AKfycbxUBGesJFSJo_Eatdwao6riV2Vl12q8JbwFaCUtUYjKD-fYnkXhZpTn4SJtfTEt7cLxqA/exec';
+  var REQ_MAX_SHOW = 5;
+  var reqSeq = 0;
+  // 화면 미리보기용: 주소 뒤에 ?demo=1 을 붙이면 샘플 데이터로 표시됩니다.
+  var DEMO = /[?&]demo=1/.test(location.search);
+
   var infoRows = null;
   var histRows = null;
 
   document.getElementById('nameInput').addEventListener('keydown', function(e){
-    if (e.key === 'Enter') { hideSuggest(); doSearch(); }
+    if (e.key === 'Enter') doSearch();
   });
-  document.getElementById('nameInput').addEventListener('input', onNameTyping);
-  document.getElementById('nameInput').addEventListener('focus', onNameTyping);
-  document.getElementById('nameInput').addEventListener('blur', function() { setTimeout(hideSuggest, 150); });
 
   function setStatus(msg) {
     document.getElementById('status').textContent = msg || '';
   }
 
-  // headersCount: 이 시트 범위 맨 위 몇 행이 "헤더"인지 (기본 0). 사원정보 탭(GID_INFO)은
-  // 1행이 병합/구분용이고 실제 항목명이 2행에 있어서 headers=2로 요청해야, 데이터가
-  // 숫자/날짜인 컬럼("잔여 월차 수"/"잔여 연차 수"/"입사일"/"퇴사일")의 헤더 텍스트가
-  // 구글 gviz의 타입 변환 버그로 빈 값이 되어버리는 문제를 피할 수 있습니다. 휴가사용내역
-  // 탭(GID_HISTORY)은 고정된 열 번호를 그대로 쓰고 있어서(원래 동작 그대로) headers=0을 씁니다.
-  // 시트에 누군가 일반 "필터"를 걸어도 항상 전체 데이터를 보도록, 구글 gviz 대신
-  // Apps Script 백엔드(action=getSheetData)를 거쳐 읽습니다. (Code.gs의 ALLOWED_READ_SHEETS에 등록된 탭만 허용)
-  var DASHBOARD_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxUBGesJFSJo_Eatdwao6riV2Vl12q8JbwFaCUtUYjKD-fYnkXhZpTn4SJtfTEt7cLxqA/exec';
-  function fetchSheet(gid, onDone, onError, headersCount) {
-    var url = DASHBOARD_WEBAPP_URL + '?action=getSheetData' +
-      '&sheetId=' + encodeURIComponent(SHEET_ID) + '&gid=' + encodeURIComponent(gid);
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 30000);
-    fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function(res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function(data) {
-      clearTimeout(timer);
-      if (!data || !data.ok) throw new Error((data && data.error) || '시트 응답 오류');
-      onDone(data.rows);
-    }).catch(function(err) {
-      clearTimeout(timer);
-      onError(err && err.name === 'AbortError' ? new Error('응답 시간이 초과되었습니다.') : (err instanceof Error ? err : new Error(String(err))));
-    });
+  // 참고: 구글이 gviz 응답의 커스텀 responseHandler 파라미터를 더 이상 반영하지 않고
+  // 항상 기본 콜백인 google.visualization.Query.setResponse(...)만 호출하는 것으로 확인되어,
+  // 커스텀 핸들러 이름 대신 이 기본 콜백을 직접 오버라이드하는 방식으로 변경했습니다.
+  // (동시에 두 시트를 조회하면 콜백이 서로 덮어써지므로, loadAll에서 순차 조회로 변경했습니다.)
+  function fetchSheet(gid, onDone, onError) {
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+
+    var finished = false;
+    var scriptEl;
+
+    var timeoutId = setTimeout(function() {
+      if (!finished) {
+        finished = true;
+        cleanup();
+        onError(new Error('응답 시간이 초과되었습니다. (gid: ' + gid + ')'));
+      }
+    }, 12000);
+
+    function cleanup() {
+      clearTimeout(timeoutId);
+      if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+    }
+
+    window.google.visualization.Query.setResponse = function(resp) {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      try {
+        if (!resp || resp.status === 'error') {
+          var msg = (resp && resp.errors && resp.errors[0] && resp.errors[0].detailed_message) || '시트 응답 오류';
+          throw new Error(msg);
+        }
+        var table = resp.table;
+        var rows = [];
+        for (var r = 0; r < table.rows.length; r++) {
+          var cells = table.rows[r].c;
+          var rowArr = [];
+          for (var c = 0; c < cells.length; c++) {
+            var cell = cells[c];
+            if (!cell) { rowArr.push(''); continue; }
+            var val = (cell.f !== undefined && cell.f !== null) ? cell.f : cell.v;
+            rowArr.push(val === null || val === undefined ? '' : String(val));
+          }
+          rows.push(rowArr);
+        }
+        onDone(rows);
+      } catch (e) {
+        onError(e);
+      }
+    };
+
+    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+      '/gviz/tq?gid=' + gid + '&headers=0&tqx=out:json';
+
+    scriptEl = document.createElement('script');
+    scriptEl.src = url;
+    scriptEl.onerror = function() {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      onError(new Error('시트를 불러오지 못했습니다. (gid: ' + gid + ') 공유 설정을 확인해주세요.'));
+    };
+    document.body.appendChild(scriptEl);
   }
 
-  function loadAll(callback, onError) {
-    setStatus('시트에서 데이터를 불러오는 중입니다...');
+  var MP_LOOKUP_URL='https://script.google.com/macros/s/AKfycbxUBGesJFSJo_Eatdwao6riV2Vl12q8JbwFaCUtUYjKD-fYnkXhZpTn4SJtfTEt7cLxqA/exec';
+// 전화번호로 본인 행만 조회합니다. (시트를 직접 읽지 않고 콕콕이 웹앱을 거칩니다)
+// done(data): data.rows = 사원정보 본인 행(열 위치는 시트와 동일), data.hist = 휴가사용내역(scope=leave)
+function mpLookup(inputId, scope, done, fail){
+  var d=String((document.getElementById(inputId)||{}).value||'').replace(/[^0-9]/g,'');
+  if(d.length<4){ done({rows:[],hist:[]}); return; }
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var t=setTimeout(function(){ if(ctrl) ctrl.abort(); },20000);
+  fetch(MP_LOOKUP_URL+'?action=lookupManager&scope='+encodeURIComponent(scope)+'&phone='+encodeURIComponent(d),ctrl?{signal:ctrl.signal}:{})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ clearTimeout(t); if(!j||!j.ok) throw new Error((j&&j.error)||'조회 오류'); done({rows:j.rows||[],hist:j.hist||[]}); })
+    .catch(function(e){ clearTimeout(t); fail(new Error(e&&e.name==='AbortError'?'응답 시간이 초과되었습니다. 잠시 후 다시 시도해주세요.':(e&&e.message)||'조회 오류')); });
+}
+function loadAll(callback, onError) {
+    setStatus('내 정보를 확인하는 중입니다...');
     document.getElementById('searchBtn').disabled = true;
-
-    var pending = 1;
-    var failed = false;
-
-    function checkDone() {
-      pending--;
-      if (pending === 0 && !failed) {
-        document.getElementById('searchBtn').disabled = false;
-        document.getElementById('updated').textContent = '마지막 조회: ' + new Date().toLocaleString('ko-KR');
-        callback();
-      }
-    }
-    function fail(err) {
-      if (failed) return;
-      failed = true;
-      document.getElementById('searchBtn').disabled = false;
-      onError(err);
-    }
-
-    // 매니저용 전용 조회: 필요한 열만, 연락처는 끝 4자리만 내려옵니다. (접근 키 불필요)
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 30000);
-    fetch(DASHBOARD_WEBAPP_URL + '?action=leaveData', ctrl ? { signal: ctrl.signal } : undefined).then(function(res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function(data) {
-      clearTimeout(timer);
-      if (!data || !data.ok) throw new Error((data && data.error) || '시트 응답 오류');
-      var header = findHeaderRow_(data.info);
-      if (!header) throw new Error('시트에서 헤더(항목명) 행을 찾지 못했습니다.');
-      COL_INFO = header.colMap;
-      INFO_DATA_START_ROW = header.dataStartRow;
-      infoRows = data.info.slice(INFO_DATA_START_ROW).filter(function(row) {
+    mpLookup('nameInput', 'leave', function(d) {
+      infoRows = d.rows.filter(function(row) {
         return row[COL_INFO.name] && row[COL_INFO.name].trim().length > 0;
       });
-      histRows = data.hist.slice(HIST_DATA_START_ROW).filter(function(row) {
+      histRows = d.hist.filter(function(row) {
         return row[COL_HIST.name] && row[COL_HIST.name].trim().length > 0 && row[COL_HIST.startDate] && row[COL_HIST.startDate].trim().length > 0;
       });
-      checkDone();
-    }).catch(function(err) {
-      clearTimeout(timer);
-      fail(err && err.name === 'AbortError' ? new Error('응답 시간이 초과되었습니다.') : (err instanceof Error ? err : new Error(String(err))));
+      document.getElementById('searchBtn').disabled = false;
+      document.getElementById('updated').textContent = '마지막 조회: ' + new Date().toLocaleString('ko-KR');
+      callback();
+    }, function(err) {
+      document.getElementById('searchBtn').disabled = false;
+      onError(err);
     });
   }
 
   function doSearch() {
     var query = document.getElementById('nameInput').value.trim();
     document.getElementById('results').innerHTML = '';
-    if (!query) { setStatus('이름 또는 전화번호를 입력해주세요.'); return; }
+    if (!query) { setStatus('전화번호를 입력해주세요.'); return; }
 
-    if (infoRows && histRows) {
+    if (false) {
       setStatus('');
       renderResults(query);
     } else {
@@ -404,12 +450,14 @@
   }
 
   function findByPhone(rows, query) {
-    // 연락처는 보안상 끝 4자리만 내려오므로, 입력한 번호의 끝 4자리와 비교합니다.
-    var digits = normalizeDigits(query).slice(-4);
+    var digits = normalizeDigits(query);
     var matches = [];
     for (var i = 0; i < rows.length; i++) {
       var phone = normalizeDigits(rows[i][COL_INFO.phone]);
-      if (phone && phone === digits) matches.push(rows[i]);
+      var phone2 = normalizeDigits(rows[i][COL_INFO.phone2]); // M열: 건수제/프리랜서 연락처
+      var matched = (phone && (phone === digits || phone.indexOf(digits) !== -1)) ||
+                    (phone2 && (phone2 === digits || phone2.indexOf(digits) !== -1));
+      if (matched) matches.push(rows[i]);
     }
     return matches;
   }
@@ -433,146 +481,33 @@
       .replace(/>/g, '&gt;');
   }
 
-
-  // 퇴사 판정 (대시보드와 같은 기준): 퇴사일이 오늘 이전/당일이면 퇴사, 오늘 이후이면 "퇴사예정"으로 아직 재직중.
-  // 퇴사일이 비어 있어도 재직상태가 "퇴사"(예정 아님)이면 퇴사로 봅니다.
-  function isResignedRow(r) {
-    var d = parseYMD(r[COL_INFO.resignDate]);
-    if (d) { var t = new Date(); t.setHours(0,0,0,0); return d <= t; }
-    var st = (COL_INFO.employmentStatus !== undefined ? (r[COL_INFO.employmentStatus] || '') : '');
-    return st.indexOf('퇴사') !== -1 && st.indexOf('예정') === -1;
-  }
-  function getMode() {
-    var r = document.querySelector('input[name="mode"]:checked');
-    return r ? r.value : 'active';
-  }
-  function onModeChange() {
-    document.getElementById('results').innerHTML = '';
-    var q = document.getElementById('nameInput').value.trim();
-    if (q && infoRows && histRows) renderResults(q);
-  }
-  function parseYMD(s) {
-    var m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
-    return m ? new Date(parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10)) : null;
-  }
-  // 입사일 기준 매월 같은 날이 퇴사일(당일 포함)까지 몇 번 지났는지 (최대 11)
-  function monthlyEarnedUntil(hire, end) {
-    if (!hire || !end || end < hire) return 0;
-    var n = 0;
-    for (var k = 1; k <= 11; k++) {
-      var d = new Date(hire.getFullYear(), hire.getMonth() + k, hire.getDate());
-      if (d.getDate() !== hire.getDate()) d = new Date(hire.getFullYear(), hire.getMonth() + k + 1, 0);
-      if (d <= end) n++; else break;
-    }
-    return n;
-  }
-  // 이름 또는 전화번호로 검색: 숫자만(4자리 이상) 입력하면 전화번호, 그 외에는 이름
-  function findInfoRows(query) {
-    if (isPhoneLikeQuery(query)) return { kind: 'phone', rows: findByPhone(infoRows, query) };
-    var q = query.replace(/\s+/g, '');
-    var exact = [], partial = [];
-    infoRows.forEach(function(r) {
-      var n = String(r[COL_INFO.name] || '').replace(/\s+/g, '');
-      if (!n) return;
-      if (n === q) exact.push(r); else if (n.indexOf(q) !== -1) partial.push(r);
-    });
-    // 정확히 같은 이름뿐 아니라 "고대복" ↔ "고대복(재)"처럼 이름이 포함된 기록도 모두 후보로 보여줍니다.
-    // 정확히 일치하는 이름을 먼저, 그 안에서는 입사일이 최신인 순서로 정렬합니다.
-    function hireTs(r) { var d = parseYMD(r[COL_INFO.hireDate]); return d ? d.getTime() : 0; }
-    function byHireDesc(a, b) { return hireTs(b) - hireTs(a); }
-    exact.sort(byHireDesc); partial.sort(byHireDesc);
-    return { kind: 'name', rows: exact.concat(partial) };
-  }
-
-  // ---- 입력 중 이름 후보 목록 (자동완성) ----
-  function hideSuggest() {
-    var box = document.getElementById('suggestBox');
-    if (box) { box.style.display = 'none'; box.innerHTML = ''; }
-  }
-  function candLabel(info) {
-    var tail = normalizeDigits(info[COL_INFO.phone]).slice(-4);
-    var parts = [];
-    if (info[COL_INFO.branch]) parts.push(info[COL_INFO.branch]);
-    if (info[COL_INFO.hireDate]) parts.push('입사 ' + info[COL_INFO.hireDate]);
-    if (tail) parts.push('끝 ' + tail);
-    return parts.join(' · ');
-  }
-  function onNameTyping() {
-    var q = document.getElementById('nameInput').value.trim();
-    var box = document.getElementById('suggestBox');
-    if (!q || !infoRows || isPhoneLikeQuery(q)) { hideSuggest(); return; }
-    var mode = getMode();
-    var list = findInfoRows(q).rows.filter(function(r) {
-      return mode === 'resigned' ? isResignedRow(r) : !isResignedRow(r);
-    }).slice(0, 8);
-    if (!list.length) { hideSuggest(); return; }
-    window.__suggest = list;
-    box.innerHTML = list.map(function(r, i) {
-      return '<div class="sg-item" onmousedown="pickSuggest(' + i + ')"><b>' + escapeHtml(r[COL_INFO.name]) +
-        '</b> <span class="sg-meta">' + escapeHtml(candLabel(r)) + '</span></div>';
-    }).join('');
-    box.style.display = 'block';
-  }
-  function pickSuggest(i) {
-    var r = (window.__suggest || [])[i];
-    if (!r) return;
-    document.getElementById('nameInput').value = r[COL_INFO.name];
-    hideSuggest();
-    document.getElementById('results').innerHTML = '';
-    renderResults(r[COL_INFO.name], [r]);
-  }
-  function pickCandidate(i) {
-    var r = (window.__cands || [])[i];
-    if (!r) return;
-    renderResults(document.getElementById('nameInput').value.trim(), [r]);
-  }
-  function showAllCandidates() {
-    var c = window.__cands || [];
-    renderResults(document.getElementById('nameInput').value.trim(), c);
-  }
-
-  function renderResults(query, forcedRows) {
+  function renderResults(query) {
     var container = document.getElementById('results');
-    var mode = getMode();
 
-    var found = forcedRows ? { kind: 'name', rows: forcedRows, forced: true } : findInfoRows(query);
-    var phoneMatches = found.rows;
+    if (!isPhoneLikeQuery(query)) {
+      container.innerHTML = '<div class="empty">전화번호로 입력해주세요. (예: 010-1234-5678)</div>';
+      return;
+    }
 
-    // 재직자: 퇴사일이 비어 있는 기록만 (재입사자는 이전 기록이 퇴사 처리되어 있으므로 구분됨)
-    // 퇴사자: 퇴사일이 있는 기록만
+    var phoneMatches = findByPhone(infoRows, query);
+
+    // Only keep currently-active employment records (재직상태 !== 퇴사) — this is what
+    // correctly resolves re-hired employees, since their old row is marked 퇴사.
+    // (퇴사일 alone isn't reliable: 퇴사예정 rows already have a future 퇴사일 filled in
+    // while still being active, so filtering on 퇴사일 blank wrongly excludes them.)
     var activeMatches = phoneMatches.filter(function(r) {
-      var resigned = isResignedRow(r);
-      return mode === 'resigned' ? resigned : !resigned;
+      return (r[COL_INFO.employmentStatus] || '').trim() !== '퇴사';
     });
-    var what = found.kind === 'phone' ? '전화번호' : '이름';
-    var withJosa = found.kind === 'phone' ? '전화번호로' : '이름으로';
 
     if (activeMatches.length === 0) {
       if (phoneMatches.length > 0) {
-        container.innerHTML = mode === 'resigned'
-          ? '<div class="empty">해당 ' + what + '의 퇴사 기록이 없습니다. (재직 중인 기록만 있습니다)</div>'
-          : '<div class="empty">해당 ' + withJosa + ' 재직 중인 기록을 찾을 수 없습니다. [퇴사자]를 선택해 조회해보세요.</div>';
+        container.innerHTML = '<div class="empty">해당 전화번호로 재직 중인 기록을 찾을 수 없습니다. (퇴사 처리된 기록만 있습니다)</div>';
       } else {
-        container.innerHTML = '<div class="empty">해당 ' + what + '을(를) 찾을 수 없습니다. 다시 확인해주세요.</div>';
+        container.innerHTML = '<div class="empty">해당 전화번호를 찾을 수 없습니다. 번호를 다시 확인해주세요.</div>';
       }
       return;
     }
 
-    // 이름 조회 결과가 2건 이상이면 바로 펼치지 않고 후보를 보여줘서 선택하게 합니다. (입사일 최신순)
-    if (found.kind === 'name' && !found.forced && activeMatches.length > 1) {
-      window.__cands = activeMatches;
-      var ch = '<div class="section-title">조회된 ' + activeMatches.length + '명 중 선택해주세요</div>';
-      activeMatches.forEach(function(r, i) {
-        ch += '<div class="cand-item" onclick="pickCandidate(' + i + ')"><b>' + escapeHtml(r[COL_INFO.name]) + '</b>' +
-          (i === 0 ? ' <span class="cand-badge">최신 입사</span>' : '') +
-          '<div class="sg-meta">' + escapeHtml(candLabel(r)) + '</div></div>';
-      });
-      ch += '<button type="button" style="background:#fff; color:var(--accent); border:1px solid var(--accent);" onclick="showAllCandidates()">전체 한꺼번에 보기</button>';
-      container.innerHTML = ch;
-      return;
-    }
-
-    lastBlocks = [];
     var html = '';
     activeMatches.forEach(function(info) {
       var memberId = (info[COL_INFO.memberId] || '').trim();
@@ -598,131 +533,10 @@
         });
       }
 
-      if (mode === 'resigned') {
-        var rdate = parseYMD(info[COL_INFO.resignDate]);
-        if (rdate) hist = hist.filter(function(r){ var d = parseYMD(r[COL_HIST.startDate]); return !d || d <= rdate; });
-      }
-      html += renderEmployeeBlock(name, branch, memberId, info, hist, mode === 'resigned', found.kind === 'name');
+      html += renderEmployeeBlock(name, branch, memberId, info, hist);
     });
 
-    html = '<button type="button" onclick="downloadResult()" style="background:#fff; color:var(--accent); border:1px solid var(--accent); margin-top:14px;">⬇ 엑셀 다운로드 (조회한 내용)</button>' + html;
     container.innerHTML = html;
-
-    // 재직자 조회일 때만 "내 신청 현황"(대기/승인/반려)을 불러옵니다.
-    if (mode !== 'resigned') {
-      activeMatches.forEach(function(info) {
-        var mid = (info[COL_INFO.memberId] || '').trim();
-        if (mid) loadMyRequests(mid, found.kind === 'phone');
-      });
-    }
-  }
-
-  // ---------------------------------------------------------------
-  // 내 신청 현황 + 반려 알림 팝업
-  //  - 전화번호로 조회했을 때만 반려 사유를 보여주고 팝업을 띄웁니다.
-  //    (이름으로 조회하면 남이 사유를 보거나 확인 처리해버릴 수 있어서 막아둠)
-  //  - 팝업에서 [확인했습니다]를 누르면 시트의 "반려확인" 칸에 기록되어 다시 뜨지 않습니다.
-  // ---------------------------------------------------------------
-  function loadMyRequests(memberId, isPhone) {
-    var el = document.getElementById('reqStatus-' + memberId);
-    if (!el) return;
-    var url = DASHBOARD_WEBAPP_URL + '?action=myRequests&memberId=' + encodeURIComponent(memberId);
-    fetch(url).then(function(res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function(data) {
-      if (!data || !data.ok) throw new Error((data && data.error) || '응답 오류');
-      el.innerHTML = renderMyRequests(data.rows || [], isPhone);
-      if (isPhone && data.rejectsToConfirm && data.rejectsToConfirm.length) {
-        showRejectPopup(data.rejectsToConfirm);
-      }
-    }).catch(function(err) {
-      el.innerHTML = '<div class="empty" style="margin-top:0;">신청 현황을 불러오지 못했습니다. (' + escapeHtml(err.message) + ')</div>';
-    });
-  }
-
-  function renderMyRequests(rows, isPhone) {
-    if (!rows.length) return '<div class="empty" style="margin-top:0;">최근 신청 내역이 없습니다.</div>';
-    return rows.map(function(r) {
-      var st = (r.status || '').trim();
-      var cls = st === '승인' ? 'req-ok' : (st === '반려' ? 'req-no' : 'req-wait');
-      var label = st || '승인 대기';
-      var period = r.startDate === r.endDate || !r.endDate ? r.startDate : (r.startDate + ' ~ ' + r.endDate);
-      var h = '<div class="req-item"><div class="req-top"><span>' + escapeHtml(period) + ' · ' + escapeHtml(r.type || '') + ' ' + escapeHtml(r.days || '') + '일</span>' +
-        '<span class="req-badge ' + cls + '">' + escapeHtml(label) + '</span></div>';
-      if (st === '반려') {
-        h += '<div class="req-reason">' + (isPhone
-          ? '반려 사유: ' + escapeHtml(r.reason || '(사유 없음)')
-          : '반려 사유는 전화번호로 조회하면 확인할 수 있습니다.') + '</div>';
-      }
-      return h + '</div>';
-    }).join('');
-  }
-
-  function showRejectPopup(items) {
-    var q = window.__rejectQueue = window.__rejectQueue || [];
-    items.forEach(function(it) {
-      if (!q.some(function(x) { return x.sheetRow === it.sheetRow && x.memberId === it.memberId; })) q.push(it);
-    });
-    document.getElementById('rejectPopupList').innerHTML = q.map(function(it) {
-      var period = it.startDate === it.endDate || !it.endDate ? it.startDate : (it.startDate + ' ~ ' + it.endDate);
-      return '<div class="rj-item"><div class="rj-top">' + escapeHtml(period) + ' · ' + escapeHtml(it.type || '') + ' ' + escapeHtml(it.days || '') + '일</div>' +
-        '<div class="rj-reason">' + escapeHtml(it.reason || '(사유 없음)') + '</div></div>';
-    }).join('');
-    document.getElementById('rejectAckBtn').disabled = false;
-    document.getElementById('rejectPopup').classList.add('open');
-  }
-
-  function closeRejectPopup() {
-    document.getElementById('rejectPopup').classList.remove('open');
-    window.__rejectQueue = [];
-  }
-
-  function ackRejects() {
-    var q = window.__rejectQueue || [];
-    if (!q.length) { closeRejectPopup(); return; }
-    var btn = document.getElementById('rejectAckBtn');
-    btn.disabled = true;
-    var jobs = q.map(function(it) {
-      return fetch(DASHBOARD_WEBAPP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'ackReject', sheetRow: it.sheetRow, memberId: it.memberId })
-      }).then(function(res) { return res.json(); });
-    });
-    Promise.all(jobs).then(function(results) {
-      var failed = results.some(function(d) { return !(d && d.ok); });
-      if (failed) {
-        alert('일부 확인 처리에 실패했습니다. 잠시 후 다시 시도해주세요.');
-        btn.disabled = false;
-        return;
-      }
-      closeRejectPopup();
-      var q2 = document.getElementById('nameInput').value.trim();
-      if (q2) renderResults(q2); // 신청 현황 새로고침
-    }).catch(function(err) {
-      alert('확인 처리 중 오류가 발생했습니다: ' + err.message);
-      btn.disabled = false;
-    });
-  }
-
-  var lastBlocks = [];
-  function downloadResult() {
-    if (!lastBlocks.length) { alert('내려받을 조회 결과가 없습니다.'); return; }
-    if (typeof XLSX === 'undefined') { alert('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해주세요.'); return; }
-    var sum = [['이름','지점','업무구분','재직구분','연락처(끝 4자리)','입사일','퇴사일','잔여 월차','잔여 연차','비고']];
-    var det = [['이름','지점','번호','시작일','종료일','일수','종류','비고']];
-    lastBlocks.forEach(function(b) {
-      sum.push([b.name, b.branch, b.role, b.resigned ? '퇴사' : (b.resignPlan ? '재직(퇴사예정)' : '재직'), b.phone, b.hireDate, b.resignDate, b.monthly, b.annual, b.note]);
-      b.hist.forEach(function(row, i) {
-        det.push([b.name, b.branch, i + 1, row[COL_HIST.startDate] || '', row[COL_HIST.endDate] || '', row[COL_HIST.days] || '', row[COL_HIST.type] || '', row[COL_HIST.note] || '']);
-      });
-    });
-    var wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), '잔여휴가');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(det), '휴가사용내역');
-    var who = lastBlocks.length === 1 ? lastBlocks[0].name : '조회결과';
-    XLSX.writeFile(wb, '휴가조회_' + who + '_' + new Date().toISOString().slice(0, 10) + '.xlsx');
   }
 
   function renderEmployeeList(infoMatches, container, showAsButtons) {
@@ -731,7 +545,7 @@
       var name = info[COL_INFO.name];
       var branch = info[COL_INFO.branch];
       var phone = info[COL_INFO.phone];
-      html += '<div style="padding:10px; border:1px solid var(--line); border-radius:10px; margin-top:8px; font-size:13.5px;">';
+      html += '<div style="padding:10px; border:1px solid var(--line); border-radius:8px; margin-top:8px; font-size:13px;">';
       html += '<b>' + escapeHtml(name) + '</b> (' + escapeHtml(branch || '') + ') — ' + escapeHtml(phone || '전화번호 없음');
       html += '</div>';
     });
@@ -739,52 +553,425 @@
     container.innerHTML += html;
   }
 
-  function renderEmployeeBlock(name, branch, memberId, info, hist, isResigned, showPhoneTail) {
+  // ---- 신청 현황 렌더링 ----
+  function parseYMD(str) {
+    var m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(str || ''));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function fmtMD(d) {
+    var w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return (d.getMonth() + 1) + '. ' + d.getDate() + ' (' + w + ')';
+  }
+  function fmtRange(a, b) {
+    var d1 = parseYMD(a), d2 = parseYMD(b);
+    if (!d1) return escapeHtml(String(a || '-'));
+    if (!d2 || d1.getTime() === d2.getTime()) return fmtMD(d1);
+    return fmtMD(d1) + ' ~ ' + fmtMD(d2);
+  }
+  function fmtRequested(str) {
+    var d = parseYMD(str);
+    return d ? d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + ' 신청' : '';
+  }
+  // 승인상태(K열): '승인' → 승인, '반려' → 반려, 그 외(빈 값 포함) → 대기중
+  function statusInfo(raw) {
+    var t = String(raw || '').trim();
+    if (t.indexOf('승인') !== -1) return { cls: 'st-approved', label: '✅ 승인' };
+    if (t.indexOf('반려') !== -1) return { cls: 'st-rejected', label: '❌ 반려' };
+    return { cls: 'st-pending', label: '⏳ 대기중' };
+  }
+  function demoRequests() {
+    var y = new Date().getFullYear();
+    return [
+      { requestedAt: y+'-09-29', startDate: y+'-10-05', endDate: y+'-10-05', type: '연차', status: '', reason: '' },
+      { requestedAt: y+'-09-15', startDate: y+'-09-18', endDate: y+'-09-18', type: '월차', status: '승인', reason: '' },
+      { requestedAt: y+'-08-30', startDate: y+'-09-03', endDate: y+'-09-03', type: '월차', status: '반려', reason: '해당일 지점 인원 부족으로 반려되었습니다. 관리자에게 문의해주세요.' }
+    ];
+  }
+  function fetchMyRequests(memberId, name, done, fail) {
+    if (DEMO) { setTimeout(function(){ done(demoRequests()); }, 150); return; }
+    var url = REQUEST_API_URL + '?action=myRequests&memberId=' + encodeURIComponent(memberId || '') +
+              '&name=' + encodeURIComponent(name || '');
+    var timer = setTimeout(function(){ fail(); fail = function(){}; done = function(){}; }, 12000);
+    fetch(url).then(function(r){ return r.json(); }).then(function(res){
+      clearTimeout(timer);
+      if (res && res.ok) done(res.rows || []); else fail();
+    }).catch(function(){ clearTimeout(timer); fail(); });
+  }
+  function requestCardsHtml(list) {
+    list = list.slice().sort(function(a, b) {
+      return parseDateForSort(b.requestedAt) - parseDateForSort(a.requestedAt) ||
+             parseDateForSort(b.startDate) - parseDateForSort(a.startDate);
+    }).slice(0, REQ_MAX_SHOW);
+    if (list.length === 0) return '<div class="empty" style="margin-top:0;">최근 휴가 신청 내역이 없습니다.</div>';
+    var html = '<div class="req-list">';
+    list.forEach(function(r) {
+      var st = statusInfo(r.status);
+      var type = String(r.type || '').trim();
+      var why = String(r.reason || '').trim();
+      html += '<div class="req-card"><div class="req-top">';
+      html += '<div><div class="req-date">' + fmtRange(r.startDate, r.endDate) + '</div>';
+      html += '<div class="req-sub">' + (type ? '<span class="tag ' + tagClass(type) + '">' + escapeHtml(type) + '</span>' : '') +
+              '<span>' + escapeHtml(fmtRequested(r.requestedAt)) + '</span></div></div>';
+      html += '<span class="req-status ' + st.cls + '">' + st.label + '</span></div>';
+      if (st.cls === 'st-rejected' && why) html += '<div class="req-reason">사유: ' + escapeHtml(why) + '</div>';
+      html += '</div>';
+    });
+    return html + '</div>';
+  }
+  // 자리(placeholder)만 먼저 그려두고, 신청 내역은 비동기로 채웁니다. (실패해도 기존 화면은 정상)
+  function requestSectionHtml(memberId, name) {
+    var id = 'reqbox' + (++reqSeq);
+    reqBoxByMember[memberId] = id;
+    setTimeout(function() {
+      fetchMyRequests(memberId, name, function(rows) {
+        var el = document.getElementById(id); if (el) el.innerHTML = requestCardsHtml(rows);
+      }, function() {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<div class="empty" style="margin-top:0;">신청 현황을 불러오지 못했어요. 잠시 후 다시 조회해주세요.</div>';
+      });
+    }, 0);
+    return '<div class="section-title">신청 현황 <span class="badge-new">NEW</span></div>' +
+           '<div id="' + id + '"><div class="empty" style="margin-top:0;">불러오는 중...</div></div>';
+  }
+
+  // ---- 휴가 사용 기한 계산 ----
+  // 월차: 입사일 기준 1년 이내 (입사일 +1년 -1일까지)
+  // 연차: 연차 발생일(입사 N주년) 기준 1년 이내 (발생일 +1년 -1일까지)
+  function addYears(d, n) {
+    var x = new Date(d.getFullYear() + n, d.getMonth(), d.getDate());
+    if (x.getMonth() !== d.getMonth()) x = new Date(d.getFullYear() + n, d.getMonth() + 1, 0); // 2/29 보정
+    return x;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function fmtYMD(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function daysUntil(d) {
+    var n = new Date(), t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((d.getTime() - t0.getTime()) / 86400000);
+  }
+  function ddayLabel(left) { return left === 0 ? 'D-day' : 'D-' + left; }
+  function leaveInfo(hireDateStr, monthlyStr) {
+    var hire = parseYMD(hireDateStr);
+    if (!hire) return null;
+    var today = new Date();
+    var monthlyEnd = addDays(addYears(hire, 1), -1);
+    var mLeft = daysUntil(monthlyEnd);
+    var years = today.getFullYear() - hire.getFullYear();
+    if (addYears(hire, years).getTime() > today.getTime()) years--;
+    var info = { monthlyEnd: monthlyEnd, mLeft: mLeft, hasAnnual: years >= 1 };
+    if (years >= 1) {
+      var grant = addYears(hire, years);
+      info.annualGrant = grant;
+      info.annualEnd = addDays(addYears(grant, 1), -1);
+      info.aLeft = daysUntil(info.annualEnd);
+    }
+    info.monthlyOverdue = mLeft < 0 && (parseFloat(monthlyStr) || 0) > 0;
+    return info;
+  }
+  function chipHtml(label, endDate, left) {
+    if (left < 0) return '<span class="lg-chip ended">' + label + ' 기한 ' + fmtYMD(endDate) + ' 종료</span>';
+    return '<span class="lg-chip' + (left <= 30 ? ' soon' : '') + '">' + label + ' 기한 ' + fmtYMD(endDate) + '까지 · ' + ddayLabel(left) + '</span>';
+  }
+  function leaveGuideHtml(info, monthlyStr) {
+    if (!info) return '';
+    var html = '<div class="leave-guide"><div class="lg-title">휴가 사용 안내</div>';
+    html += '<div class="lg-row"><b>월차</b>는 입사일 기준 <b>1년 이내</b>에 사용해야 해요.<br>' + chipHtml('월차', info.monthlyEnd, info.mLeft) + '</div>';
+    if (info.hasAnnual) {
+      html += '<div class="lg-row"><b>연차</b>는 발생일(' + fmtYMD(info.annualGrant) + ') 기준 <b>1년 이내</b>에 사용해야 해요.<br>' + chipHtml('연차', info.annualEnd, info.aLeft) + '</div>';
+    }
+    html += '<div class="lg-foot">기간이 지나면 남은 휴가는 소멸돼요.</div>';
+    if (info.monthlyOverdue) {
+      html += '<div class="lg-warn">⚠ 월차 사용 기한(' + fmtYMD(info.monthlyEnd) + ')이 지났는데 잔여 월차 ' + escapeHtml(String(parseFloat(monthlyStr))) + '일이 남아 있어요. 관리자에게 문의해주세요.</div>';
+    }
+    return html + '</div>';
+  }
+
+
+  // ---- 화면에서 휴가 신청 ----
+  // 신청 → 확인 → 접수 안내 순서로 진행합니다. 접수는 콕콕이 웹앱(action=submitLeave)이 신청 시트에 기록하고,
+  // 일수(주말·공휴일 제외)는 서버가 계산해서 돌려줍니다. 접수에 실패하면 기존 구글폼으로 신청할 수 있게 안내합니다.
+  // 종류(월차/연차/제외)와 사유 입력 방식은 기존 구글폼과 똑같이 맞췄습니다.
+  //  - 반차: 기간 구분에서 오전/오후를 고르면 일수 0.5, 사유에 "오전 반차/오후 반차"가 기록됩니다.
+  //  - 제외: 생일·무급·경조사·공가 등은 종류를 "제외"로 하고 사유에 내용을 적습니다.
+  var LEAVE_TYPES = [
+    { value: '월차', label: '월차' },
+    { value: '연차', label: '연차' },
+    { value: '제외', label: '제외 (생일·무급·경조사 등)' }
+  ];
+  var APPLY_TIMEOUT_MS = 25000;
+  var applySeq = 0;
+  var applyBusy = {};
+  var reqBoxByMember = {};
+
+  function escAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
+  function aEl(id, suffix) { return document.getElementById(id + '-' + suffix); }
+  function leaveTypeOf(value) {
+    for (var i = 0; i < LEAVE_TYPES.length; i++) if (LEAVE_TYPES[i].value === value) return LEAVE_TYPES[i];
+    return LEAVE_TYPES[0];
+  }
+  function partLabel(part) { return part === 'am' ? '오전 반차' : (part === 'pm' ? '오후 반차' : '종일'); }
+  function fmtMDS(d) {
+    var w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + w + ')';
+  }
+  function fmtPeriod(a, b) {
+    return (a.getTime() === b.getTime()) ? fmtMDS(a) : fmtMDS(a) + '~' + fmtMDS(b);
+  }
+  function countWeekdays(a, b) {
+    var n = 0, d = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    while (d.getTime() <= b.getTime()) {
+      var w = d.getDay();
+      if (w !== 0 && w !== 6) n++;
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    }
+    return n;
+  }
+  function newRequestId() {
+    return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function applyPanelHtml(name, branch, role, memberId) {
+    var id = 'ap' + (++applySeq);
+    var opts = '';
+    LEAVE_TYPES.forEach(function(t) {
+      opts += '<option value="' + escAttr(t.value) + '">' + escapeHtml(t.label) + '</option>';
+    });
+    var h = '<div class="apply" id="' + id + '" data-member="' + escAttr(memberId) + '" data-name="' + escAttr(name) +
+            '" data-branch="' + escAttr(branch || '') + '" data-role="' + escAttr(role || '') +
+            '" data-formurl="' + escAttr(buildFormUrl(name, branch, role, memberId)) + '" data-rid="">';
+    h += '<button type="button" onclick="applyToggle(\'' + id + '\')" style="background:linear-gradient(135deg,var(--pink),var(--purple)); border-color:var(--warn);">🌼 휴가 신청하기</button>';
+
+    h += '<div class="apply-box" id="' + id + '-form" style="display:none;">';
+    h += '<label for="' + id + '-type">휴가 종류</label>';
+    h += '<select id="' + id + '-type" onchange="applySync(\'' + id + '\')">' + opts + '</select>';
+    h += '<label for="' + id + '-part">기간 구분</label>';
+    h += '<select id="' + id + '-part" onchange="applySync(\'' + id + '\')">' +
+         '<option value="all">종일 (하루 이상)</option><option value="am">오전 반차 (0.5일)</option><option value="pm">오후 반차 (0.5일)</option></select>';
+    h += '<div class="apply-row">';
+    h += '<div><label for="' + id + '-start">시작일</label><input type="date" id="' + id + '-start" onchange="applySync(\'' + id + '\')"></div>';
+    h += '<div><label for="' + id + '-end">종료일</label><input type="date" id="' + id + '-end"></div>';
+    h += '</div>';
+    h += '<label for="' + id + '-note" id="' + id + '-notelabel">사유 (선택)</label>';
+    h += '<textarea id="' + id + '-note" maxlength="200" placeholder="전달할 내용이 있으면 적어주세요"></textarea>';
+    h += '<div class="apply-hint">주말·공휴일은 일수에서 자동으로 제외돼요.</div>';
+    h += '<div class="apply-err" id="' + id + '-err"></div>';
+    h += '<div class="apply-actions">';
+    h += '<button type="button" class="btn-sub" onclick="applyToggle(\'' + id + '\')">닫기</button>';
+    h += '<button type="button" onclick="applyReview(\'' + id + '\')">확인하기</button>';
+    h += '</div></div>';
+
+    h += '<div class="apply-box" id="' + id + '-confirm" style="display:none;"></div>';
+    h += '<div id="' + id + '-done"></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function applyToggle(id) {
+    var form = aEl(id, 'form');
+    var open = form.style.display !== 'none' || aEl(id, 'confirm').style.display !== 'none';
+    aEl(id, 'confirm').style.display = 'none';
+    if (open) {
+      form.style.display = 'none';
+    } else {
+      aEl(id, 'done').innerHTML = '';
+      aEl(id, 'err').textContent = '';
+      form.style.display = 'block';
+    }
+  }
+
+  // 반차는 하루만 선택할 수 있어서 종료일을 시작일에 맞추고, 제외 종류는 사유를 필수로 안내합니다.
+  function applySync(id) {
+    var half = aEl(id, 'part').value !== 'all';
+    var type = aEl(id, 'type').value;
+    var s = aEl(id, 'start'), e = aEl(id, 'end');
+    if (s.value && (half || !e.value || e.value < s.value)) e.value = s.value;
+    e.disabled = half;
+    aEl(id, 'notelabel').textContent = (type === '제외') ? '사유 (필수)' : '사유 (선택)';
+    aEl(id, 'note').placeholder = (type === '제외') ? '예) 생일, 무급, 경조사, 공가, 예비군, 민방위, 검진' : '전달할 내용이 있으면 적어주세요';
+  }
+
+  function applyRead(id) {
+    var part = aEl(id, 'part').value;
+    return {
+      type: aEl(id, 'type').value,
+      part: part,
+      half: part !== 'all',
+      start: aEl(id, 'start').value,
+      end: (part !== 'all') ? aEl(id, 'start').value : aEl(id, 'end').value,
+      note: (aEl(id, 'note').value || '').trim()
+    };
+  }
+
+  function applyReview(id) {
+    var v = applyRead(id);
+    var errEl = aEl(id, 'err');
+    var s = parseYMD(v.start), e = parseYMD(v.end);
+    if (!s) { errEl.textContent = '시작일을 선택해주세요.'; return; }
+    if (!e) { errEl.textContent = '종료일을 선택해주세요.'; return; }
+    if (e.getTime() < s.getTime()) { errEl.textContent = '종료일이 시작일보다 빠를 수 없어요.'; return; }
+    if (v.type === '제외' && !v.note) { errEl.textContent = '제외 휴가는 사유(생일, 무급, 경조사 등)를 적어주세요.'; return; }
+    var est = v.half ? ((s.getDay() === 0 || s.getDay() === 6) ? 0 : 0.5) : countWeekdays(s, e);
+    if (est === 0) { errEl.textContent = '주말만 선택하셨어요. 평일이 포함되도록 날짜를 다시 선택해주세요.'; return; }
+    errEl.textContent = '';
+
+    var box = aEl(id, 'confirm');
+    var h = '<div class="apply-sum">📅 기간 ' + escapeHtml(fmtPeriod(s, e)) + '<br>🏷 종류 ' + escapeHtml(leaveTypeOf(v.type).label) +
+            (v.half ? '<br>⏰ ' + partLabel(v.part) : '') +
+            '<br>🗓 평일 기준 ' + est + '일<small>공휴일은 접수할 때 자동으로 제외돼요.</small>';
+    if (v.note) h += '<small>사유: ' + escapeHtml(v.note) + '</small>';
+    h += '</div>';
+    h += '<div class="apply-hint" style="margin-top:10px;">내용이 맞으면 “신청 확정”을 눌러주세요.</div>';
+    h += '<div class="apply-err" id="' + id + '-cerr"></div>';
+    h += '<div class="apply-actions">';
+    h += '<button type="button" class="btn-sub" id="' + id + '-back" onclick="applyBack(\'' + id + '\')">수정</button>';
+    h += '<button type="button" id="' + id + '-go" onclick="applySubmit(\'' + id + '\')">신청 확정</button>';
+    h += '</div>';
+    box.innerHTML = h;
+
+    var root = document.getElementById(id);
+    if (!root.getAttribute('data-rid')) root.setAttribute('data-rid', newRequestId()); // 재시도해도 같은 신청으로 처리
+    aEl(id, 'form').style.display = 'none';
+    box.style.display = 'block';
+  }
+
+  function applyBack(id) {
+    aEl(id, 'confirm').style.display = 'none';
+    aEl(id, 'form').style.display = 'block';
+  }
+
+  function applySubmit(id) {
+    if (applyBusy[id]) return;
+    var root = document.getElementById(id);
+    var v = applyRead(id);
+    var s = parseYMD(v.start), e = parseYMD(v.end);
+    if (!s || !e) { applyBack(id); return; }
+    var est = v.half ? 0.5 : countWeekdays(s, e);
+
+    var goBtn = aEl(id, 'go'), backBtn = aEl(id, 'back'), cerr = aEl(id, 'cerr');
+    applyBusy[id] = true;
+    goBtn.disabled = true; backBtn.disabled = true;
+    goBtn.textContent = '접수 중...';
+    cerr.innerHTML = '';
+
+    var payload = {
+      action: 'submitLeave',
+      requestId: root.getAttribute('data-rid'),
+      phone: String((document.getElementById('nameInput') || {}).value || '').replace(/[^0-9]/g, ''),
+      memberId: root.getAttribute('data-member'),
+      name: root.getAttribute('data-name'),
+      type: v.type,        // 월차 / 연차 / 제외
+      part: v.part,        // all / am / pm
+      startDate: v.start,  // yyyy-mm-dd
+      endDate: v.end,
+      note: v.note
+    };
+
+    function fallbackHtml() {
+      return '<button type="button" class="btn-sub" data-vac-url="' + escAttr(root.getAttribute('data-formurl')) +
+             '" onclick="openVacationRequestForm(this)">📝 구글폼으로 신청하기</button>';
+    }
+    function fail(msg, withFallback) {
+      applyBusy[id] = false;
+      goBtn.disabled = false; backBtn.disabled = false;
+      goBtn.textContent = '신청 확정';
+      cerr.innerHTML = escapeHtml(msg) + (withFallback ? fallbackHtml() : '');
+    }
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, APPLY_TIMEOUT_MS);
+    fetch(REQUEST_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      clearTimeout(timer);
+      if (!res || !res.ok) {
+        fail((res && res.error) || '신청을 접수하지 못했어요. 잠시 후 다시 시도해주세요.', true);
+        return;
+      }
+      var days = (res.days !== undefined && res.days !== null && res.days !== '') ? res.days : est;
+      applyDone(id, v, s, e, days);
+    }).catch(function() {
+      clearTimeout(timer);
+      fail('신청이 접수됐는지 확인하지 못했어요.\n아래 “신청 현황”에 나타나는지 먼저 확인하고, 없으면 다시 시도해주세요.', true);
+    });
+  }
+
+  function applyDone(id, v, s, e, days) {
+    var root = document.getElementById(id);
+    applyBusy[id] = false;
+    root.setAttribute('data-rid', '');
+    aEl(id, 'confirm').style.display = 'none';
+    aEl(id, 'form').style.display = 'none';
+    aEl(id, 'start').value = ''; aEl(id, 'end').value = ''; aEl(id, 'end').disabled = false;
+    aEl(id, 'note').value = ''; aEl(id, 'part').value = 'all'; applySync(id);
+    aEl(id, 'done').innerHTML =
+      '<div class="apply-done"><div class="ad-title">✅ 휴가 신청이 접수되었어요</div>' +
+      '<div class="ad-msg">기간 ' + escapeHtml(fmtPeriod(s, e)) + ' ' + escapeHtml(String(days)) + '일 신청 확인해 주세요.</div>' +
+      '<div class="ad-sub">종류: ' + escapeHtml(leaveTypeOf(v.type).label.split(' ')[0]) + (v.half ? ' · ' + partLabel(v.part) : '') +
+      ' · 승인 여부는 아래 “신청 현황”에서 확인할 수 있어요.</div></div>';
+    refreshRequests(root.getAttribute('data-member'), root.getAttribute('data-name'));
+  }
+
+  function refreshRequests(memberId, name) {
+    var boxId = reqBoxByMember[memberId];
+    var el = boxId && document.getElementById(boxId);
+    if (!el) return;
+    el.innerHTML = '<div class="empty" style="margin-top:0;">불러오는 중...</div>';
+    fetchMyRequests(memberId, name, function(rows) {
+      el.innerHTML = requestCardsHtml(rows);
+    }, function() {
+      el.innerHTML = '<div class="empty" style="margin-top:0;">신청 현황을 불러오지 못했어요. 잠시 후 다시 조회해주세요.</div>';
+    });
+  }
+
+  function renderEmployeeBlock(name, branch, memberId, info, hist) {
     var html = '';
     html += '<div class="name-header"><span class="name">' + escapeHtml(name) + '</span>';
     if (branch) html += '<span class="branch">' + escapeHtml(branch) + '</span>';
     html += '</div>';
-    if (showPhoneTail) {
-      var tail = normalizeDigits(info[COL_INFO.phone]).slice(-4);
-      if (tail) html += '<div class="meta">연락처 끝 4자리: ' + tail + ' (동명이인 구분용)</div>';
-    }
 
     var role = info[COL_INFO.role] || '';
-    if (isResigned) {
-      html += '<div class="meta" style="color:var(--warn); font-weight:700;">퇴사자 · 퇴사일 ' + escapeHtml(info[COL_INFO.resignDate] || '') + '</div>';
-    } else {
-      var formUrl = buildFormUrl(name, branch, role, memberId);
-      html += '<a href="' + formUrl + '" target="_blank" rel="noopener" style="display:block; text-decoration:none;">';
-      html += '<button type="button" style="background:var(--warn); border-color:var(--warn);">휴가 신청하기</button>';
-      html += '</a>';
-      if (memberId) {
-        html += '<div class="section-title">내 신청 현황</div>';
-        html += '<div id="reqStatus-' + escapeHtml(memberId) + '"><div class="empty" style="margin-top:0;">불러오는 중...</div></div>';
-      }
+
+    // 정직원(하이웍스로 휴가를 관리하는 인원)은 이 페이지에서 휴가 조회가 되지 않도록 막습니다.
+    // 이름은 아래 배열에 추가/삭제만 하면 되고, 코드의 다른 부분은 건드릴 필요가 없습니다.
+    var HIWORKS_MANAGED_NAMES = ['구연미', '박성배'];
+    if (HIWORKS_MANAGED_NAMES.indexOf(name) !== -1) {
+      html += '<div class="empty" style="margin-top:12px;">🌼 정직원 휴가 조회는 하이웍스를 이용해주세요.</div>';
+      html += '<hr class="divider">';
+      return html;
     }
+
+    // 건수제/프리랜서(업무구분 C열에 "발급/프리", "발급/건수"로 기재됨)는
+    // 월차·연차가 애초에 생성되지 않는 근무 형태이므로,
+    // 전화번호(N열)로는 조회가 되더라도 휴가 통계·신청 대신 안내 문구만 보여줍니다.
+    var isNoLeaveRole = role.indexOf('프리') !== -1 || role.indexOf('건수') !== -1;
+    if (isNoLeaveRole) {
+      html += '<div class="empty" style="margin-top:12px;">🌼 ' + escapeHtml(role) + ' 매니저는 휴가(월차·연차)가 생성되지 않는 근무 형태입니다.</div>';
+      html += '<hr class="divider">';
+      return html;
+    }
+
+    // 화면 안에서 바로 신청합니다. (접수가 안 될 때만 기존 구글폼 버튼이 대신 나타납니다)
+    html += applyPanelHtml(name, branch, role, memberId);
 
     html += '<div class="section-title">잔여 휴가</div>';
     var hireDate = info[COL_INFO.hireDate] || '';
     var monthly = info[COL_INFO.monthly] || '0';
     var annual = info[COL_INFO.annual] || '0';
-    var frozenNote = '';
-    if (isResigned) {
-      var hd = parseYMD(hireDate), rd2 = parseYMD(info[COL_INFO.resignDate]);
-      var usedM = 0;
-      hist.forEach(function(row){ if ((row[COL_HIST.type]||'').indexOf('월차') !== -1) usedM += parseFloat(row[COL_HIST.days]) || 0; });
-      var earned = monthlyEarnedUntil(hd, rd2);
-      monthly = String(Math.max(0, earned - usedM));
-      var oneYear = hd ? new Date(hd.getFullYear() + 1, hd.getMonth(), hd.getDate()) : null;
-      var under1 = !!(rd2 && oneYear && rd2 < oneYear);
-      if (under1) annual = '0';
-      frozenNote = '<div class="meta">퇴사일(' + escapeHtml(info[COL_INFO.resignDate] || '') + ') 기준 · 월차 발생 ' + earned + '개 − 사용 ' + usedM + '개' + (under1 ? '' : ' · 연차는 시트 값 기준') + '</div>';
-    }
+    var leave = leaveInfo(hireDate, monthly);
+    var monthlyWarn = !!(leave && leave.monthlyOverdue);
     html += '<div class="stat-grid">';
-    html += '<div class="stat"><div class="label">잔여 월차</div><div class="value">' + escapeHtml(monthly) + '</div></div>';
+    html += '<div class="stat' + (monthlyWarn ? ' stat-warn' : '') + '"><div class="label">잔여 월차</div><div class="value">' + escapeHtml(monthly) + '</div>' + (monthlyWarn ? '<div class="stat-flag">기한 경과</div>' : '') + '</div>';
     html += '<div class="stat"><div class="label">잔여 연차</div><div class="value">' + escapeHtml(annual) + '</div></div>';
     html += '</div>';
     if (hireDate) html += '<div class="meta">입사일: ' + escapeHtml(hireDate) + '</div>';
-    html += frozenNote;
+    html += leaveGuideHtml(leave, monthly);
+
+    html += requestSectionHtml(memberId, name);
 
     html += '<div class="section-title">휴가 사용 내역</div>';
     if (hist.length > 0) {
@@ -822,20 +1009,10 @@
       html += '<div class="empty" style="margin-top:0;">사용 내역이 없습니다.</div>';
     }
 
-    var plan = parseYMD(info[COL_INFO.resignDate]);
-    if (!isResigned && plan) html += '<div class="meta" style="color:var(--warn); font-weight:700;">퇴사예정 ' + escapeHtml(info[COL_INFO.resignDate] || '') + ' (현재 재직중)</div>';
-    lastBlocks.push({
-      name: name, branch: branch || '', role: role, phone: info[COL_INFO.phone] || '', hireDate: hireDate,
-      resignDate: info[COL_INFO.resignDate] || '', resigned: !!isResigned, resignPlan: !isResigned && !!plan,
-      monthly: monthly, annual: annual,
-      note: frozenNote ? frozenNote.replace(/<[^>]+>/g, '') : '', hist: hist
-    });
     html += '<hr class="divider">';
     return html;
   }
 
-  // 자동완성은 시트 데이터가 있어야 동작하므로, 모든 변수 정의가 끝난 뒤 페이지를 열 때 미리 불러옵니다.
-  loadAll(function() { setStatus(''); }, function(err) { setStatus('오류: ' + err.message); });
 </script>
 </body>
 </html>
