@@ -314,7 +314,9 @@
   function expiryWarn(r, kind, remainStr) {
     if (isResigned(r)) return null;
     var remain = parseFloat(remainStr) || 0;
-    if (remain < 1) return null;
+    // 0.5일처럼 1일 미만이라도 남아있으면 소진이 필요하므로, "전혀 안 남은 경우(0일)"만 제외합니다.
+    // (이전에는 "remain < 1"이어서 0.5일 남은 사람도 경고 대상에서 빠지는 문제가 있었습니다.)
+    if (remain <= 0) return null;
     var hd = parseYMD(r[COL_INFO.hireDate]);
     if (!hd) return null;
     var today = new Date(); today.setHours(0, 0, 0, 0);
