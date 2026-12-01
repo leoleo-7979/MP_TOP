@@ -89,6 +89,7 @@
   .st-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .st-btn.on-orange { background: #ff9800; border-color: #ff9800; color: #fff; }
   .st-btn.on-red { background: #e53935; border-color: #e53935; color: #fff; }
+  .st-btn.on-warn { background: var(--warn); border-color: var(--warn); color: #fff; }
   .role-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
   .role-btn {
     font-family: var(--sans); font-size: 13px; font-weight: 700;
@@ -195,6 +196,10 @@
       <button type="button" class="st-btn on" data-st="재직" onclick="toggleStatus('재직')">재직</button>
       <button type="button" class="st-btn on-orange" data-st="퇴사예정" onclick="toggleStatus('퇴사예정')">퇴사예정</button>
       <button type="button" class="st-btn" data-st="퇴사" onclick="toggleStatus('퇴사')">퇴사</button>
+    </div>
+    <div class="status-row" id="warnRow">
+      <span class="row-label">경고 표시</span>
+      <button type="button" class="st-btn" id="warnOnlyBtn" onclick="toggleWarnOnly()">⚠ 소진 필요만 보기</button>
     </div>
     <div class="branch-row" id="branchRow">
       <button type="button" class="branch-btn active" data-office="" onclick="selectOffice('')">전체</button>
@@ -474,10 +479,19 @@
   function toggleStatus(st) {
     toggleIn_(selectedStatuses, st);
     var cls = { '재직': 'on', '퇴사예정': 'on-orange', '퇴사': 'on-red' };
-    document.querySelectorAll('.st-btn').forEach(function(btn) {
+    // #statusRow 안의 버튼만 대상으로 합니다. (경고 필터 버튼도 같은 .st-btn 클래스를 쓰는데,
+    // 전체 문서에서 .st-btn을 다시 고르면 그 버튼의 활성 표시까지 지워져버리는 문제가 있었습니다.)
+    document.querySelectorAll('#statusRow .st-btn').forEach(function(btn) {
       var k = btn.getAttribute('data-st');
       btn.className = 'st-btn' + (selectedStatuses.indexOf(k) !== -1 ? ' ' + cls[k] : '');
     });
+    render();
+  }
+
+  var onlyWarn = false; // true면 "소진 필요" 경고(월차 또는 연차)가 있는 사람만 보여줍니다.
+  function toggleWarnOnly() {
+    onlyWarn = !onlyWarn;
+    document.getElementById('warnOnlyBtn').classList.toggle('on-warn', onlyWarn);
     render();
   }
 
@@ -493,6 +507,11 @@
       if (selectedStatuses.length && selectedStatuses.indexOf(statusText(r)) === -1) return false;
       if (selectedOffices.length && selectedOffices.indexOf(branchLabel(r[COL_INFO.branch])) === -1) return false;
       if (selectedRoles.length && selectedRoles.indexOf(role) === -1) return false;
+      if (onlyWarn) {
+        var bal = balanceOf(r);
+        var hasWarn = !!expiryWarn(r, 'monthly', bal.monthly) || !!expiryWarn(r, 'annual', bal.annual);
+        if (!hasWarn) return false;
+      }
       if (q) {
         var name = r[COL_INFO.name] || '';
         var phone = r[COL_INFO.phone] || '';
