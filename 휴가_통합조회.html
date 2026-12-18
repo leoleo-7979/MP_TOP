@@ -81,6 +81,7 @@
   .section-title { font-size: 13px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin: 22px 0 10px; }
 
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-grid.three { grid-template-columns: 1fr 1fr 1.35fr; gap: 8px; }
   .stat {
     background: linear-gradient(135deg,var(--paper),var(--accent-soft)); border-radius: 14px; padding: 12px; text-align: center;
   }
@@ -144,11 +145,43 @@
   .lg-chip { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fff; border: 1px solid #F0D98A; color: #6B4A00; }
   .lg-chip.soon { background: #FFE3C4; border-color: #F2B77A; color: #8A3B00; }
   .lg-chip.ended { background: #ECE8DC; border-color: #D9D2BD; color: #5C5640; }
+  .lg-warn .lg-warn-sub { font-weight: 600; font-size: 12.5px; }
   .lg-warn { margin-top: 12px; background: #FDE1E1; border: 1px solid #F3B4B4; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #9B1C1C; font-weight: 700; }
   .stat.stat-warn { background: #FDE1E1; border: 1px solid #F3B4B4; }
   .stat.stat-warn .label { color: #C22B2B; }
   .stat.stat-warn .value { color: #9B1C1C; }
-  .stat .stat-flag { margin-top: 4px; font-size: 11px; font-weight: 800; color: #C22B2B; }
+  .stat.stat-expire { background: #FFF6DC; border: 1px solid #F0D98A; padding: 12px 6px; }
+  .stat.stat-expire .label { color: #8A5A00; }
+  .stat.stat-expire .value { font-size: 17px; letter-spacing: -.3px; }
+  .stat.stat-expire .ex-dday { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #F0D98A; font-size: 11.5px; font-weight: 800; color: #6B4A00; }
+  .stat.stat-expire .ex-period { margin-top: 6px; font-size: 10.5px; line-height: 1.45; color: #8A6A2A; font-weight: 600; }
+  .stat.stat-expire.soon { background: #FDE1E1; border-color: #F3B4B4; }
+  .stat.stat-expire.soon .label, .stat.stat-expire.soon .value { color: #9B1C1C; }
+  .stat.stat-expire.soon .ex-dday { background: #fff; border-color: #F3B4B4; color: #9B1C1C; }
+  .stat.stat-expire .ex-num { font-size: 24px; }
+  .stat.stat-expire .ex-note { margin-top: 1px; font-size: 11.5px; font-weight: 800; color: #8A5A00; }
+  .stat.stat-expire .ex-until { margin-top: 7px; font-size: 12.5px; font-weight: 800; line-height: 1.4; color: #4D3800; }
+  .stat.stat-expire .ex-date { margin-top: 2px; font-size: 10.5px; color: #8A6A2A; font-weight: 600; }
+  .stat.stat-expire.soon .ex-note, .stat.stat-expire.soon .ex-until { color: #9B1C1C; }
+  .stat.stat-expire.soon .ex-date { color: #9B4A4A; }
+  .stat.stat-expire.warn2 { background: #FFE9D2; border-color: #F4B97C; }
+  .stat.stat-expire.warn2 .label, .stat.stat-expire.warn2 .value { color: #A34A00; }
+  .stat.stat-expire.warn2 .ex-note, .stat.stat-expire.warn2 .ex-until { color: #A34A00; }
+  .stat.stat-expire.warn2 .ex-date { color: #A8703A; }
+  .stat.stat-expire.warn2 .ex-dday { background: #fff; border-color: #F4B97C; color: #A34A00; }
+  .stat.stat-expire.soon { background: #C62828; border-color: #A81E1E; box-shadow: 0 4px 12px rgba(198,40,40,.28); }
+  .stat.stat-expire.soon .label, .stat.stat-expire.soon .value, .stat.stat-expire.soon .ex-note, .stat.stat-expire.soon .ex-until { color: #fff; }
+  .stat.stat-expire.soon .ex-date { color: #FFD6D6; }
+  .stat.stat-expire.soon .ex-dday { background: #fff; border-color: #fff; color: #C62828; }
+  .stat.stat-expire.done { background: #E8F7EC; border-color: #B7E3C3; }
+  .stat.stat-expire.done .label, .stat.stat-expire.done .ex-note { color: #1E7A3C; }
+  .stat.stat-expire.done .value { color: #1E7A3C; }
+  .stat.stat-expire .ex-dday { margin-top: 7px; }
+  .stat.stat-expire .ex-left { margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #9B1C1C; line-height: 1.4; }
+  .stat .stat-flag .stat-flag-date { display: block; font-weight: 600; font-size: 10.5px; margin: 1px 0 2px; }
+  .stat .stat-flag .stat-flag-ask { display: block; white-space: nowrap; font-size: 10px; letter-spacing: -0.3px; }
+  .stat .stat-flag .stat-flag-top { display: block; white-space: nowrap; font-size: 10.5px; letter-spacing: -0.3px; }
+  .stat .stat-flag { word-break: keep-all; line-height: 1.35; margin-top: 4px; font-size: 11px; font-weight: 800; color: #C22B2B; }
 
   /* ---- 이름 검색 결과 선택 ---- */
   .pick-title { margin: 16px 0 8px; font-size: 13px; font-weight: 700; color: var(--purple); }
@@ -751,7 +784,7 @@ function loadAll(callback, onError) {
     var mLeft = daysUntil(monthlyEnd);
     var years = today.getFullYear() - hire.getFullYear();
     if (addYears(hire, years).getTime() > today.getTime()) years--;
-    var info = { monthlyEnd: monthlyEnd, mLeft: mLeft, hasAnnual: years >= 1 };
+    var info = { hire: hire, monthlyEnd: monthlyEnd, mLeft: mLeft, hasAnnual: years >= 1 };
     if (years >= 1) {
       var grant = addYears(hire, years);
       info.annualGrant = grant;
@@ -768,15 +801,58 @@ function loadAll(callback, onError) {
   function leaveGuideHtml(info, monthlyStr) {
     if (!info) return '';
     var html = '<div class="leave-guide"><div class="lg-title">휴가 사용 안내</div>';
-    html += '<div class="lg-row"><b>월차</b>는 입사일 기준 <b>1년 이내</b>에 사용해야 해요.<br>' + chipHtml('월차', info.monthlyEnd, info.mLeft) + '</div>';
+    html += '<div class="lg-row"><b>월차</b>는 입사일 기준 <b>1년 이내</b>에 사용해야 해요.<br>기간이 지나면 남은 휴가는 소멸돼요.<br>' + chipHtml('월차', info.monthlyEnd, info.mLeft) + '</div>';
     if (info.hasAnnual) {
-      html += '<div class="lg-row"><b>연차</b>는 발생일(' + fmtYMD(info.annualGrant) + ') 기준 <b>1년 이내</b>에 사용해야 해요.<br>' + chipHtml('연차', info.annualEnd, info.aLeft) + '</div>';
+      html += '<div class="lg-row"><b>연차</b>는 발생일(' + fmtYMD(info.annualGrant) + ') 기준 <b>1년 이내</b>에 사용해야 해요.<br>기간이 지나면 남은 휴가는 소멸돼요.<br>' + chipHtml('연차', info.annualEnd, info.aLeft) + '</div>';
     }
-    html += '<div class="lg-foot">기간이 지나면 남은 휴가는 소멸돼요.</div>';
     if (info.monthlyOverdue) {
-      html += '<div class="lg-warn">⚠ 월차 사용 기한(' + fmtYMD(info.monthlyEnd) + ')이 지났는데 잔여 월차 ' + escapeHtml(String(parseFloat(monthlyStr))) + '일이 남아 있어요. 관리자에게 문의해주세요.</div>';
+      html += '<div class="lg-warn">⚠ 월차 사용 기한이 지났어요<br><span class="lg-warn-sub">기한 ' + fmtYMD(info.monthlyEnd) + ' · 사용하지 못한 잔여 월차 <b>' + escapeHtml(String(parseFloat(monthlyStr))) + '일</b>은 소멸 대상이에요.<br>처리 방법은 관리자에게 문의해 주세요.</span></div>';
     }
     return html + '</div>';
+  }
+
+  // ---- 소멸예정 카드 ----
+  // 1년 미만 근무자: 입사일 기준 1년 기간(월차)의 소멸일. 1년 이상 근무자: 입사일 기준 1년 단위(연차 발생일~+1년)의 소멸일.
+  // 소멸 2개월(60일) 이내가 되면 "소멸되는 남은 일수"와 "언제까지 써야 하는지"를 크게 보여줘요.
+  var EXPIRE_RED_DAYS = 30;           // 이 일수 이내면 붉은색, 그 전(60~31일)은 주황색
+  var EXPIRE_WARN_DAYS = 60;          // 이 일수 이내면 남은 일수를 붉은 카드로 보여줘요 (2개월)
+  var EXPIRE_COUNT_ALWAYS = false;    // true 로 바꾸면 2개월보다 많이 남았어도 항상 남은 일수를 보여줘요
+  function expireCardHtml(info, monthlyStr, annualStr) {
+    if (!info) return '';
+    var isAnnual = info.hasAnnual;
+    var label = isAnnual ? '연차' : '월차';
+    var start = isAnnual ? info.annualGrant : info.hire;
+    var end = isAnnual ? info.annualEnd : info.monthlyEnd;
+    var left = isAnnual ? info.aLeft : info.mLeft;
+    var remain = parseFloat(isAnnual ? annualStr : monthlyStr) || 0;
+    var soon = left >= 0 && left <= EXPIRE_WARN_DAYS;
+    var showCount = soon || EXPIRE_COUNT_ALWAYS;
+    var dday = left < 0 ? '기한 종료' : ddayLabel(left);
+    var until = left === 0 ? '오늘까지' : (left === 1 ? '내일까지' : fmtYMD(end) + '까지');
+    var h;
+    if (!showCount) {
+      h = '<div class="stat stat-expire"><div class="label">소멸예정 · ' + label + '</div>';
+      h += '<div class="value">' + fmtYMD(end) + '</div>';
+      h += '<div class="ex-dday">' + dday + '</div>';
+      h += '<div class="ex-period">' + (isAnnual ? '발생일 기준 1년' : '입사일 기준 1년') + '<br>(' + fmtYMD(start) + '부터)</div>';
+      return h + '</div>';
+    }
+    if (remain > 0) {
+      var cls = left <= EXPIRE_RED_DAYS ? ' soon' : ' warn2';
+      h = '<div class="stat stat-expire' + cls + '"><div class="label">소멸예정 · ' + label + '</div>';
+      h += '<div class="value ex-num">' + remain + '일</div>';
+      h += '<div class="ex-note">소멸 예정</div>';
+      h += '<div class="ex-until">' + until + '<br>사용하세요</div>';
+      if (until !== fmtYMD(end) + '까지') h += '<div class="ex-date">(' + fmtYMD(end) + ')</div>';
+      h += '<div class="ex-dday">' + dday + '</div>';
+      return h + '</div>';
+    }
+    h = '<div class="stat stat-expire done"><div class="label">소멸예정 · ' + label + '</div>';
+    h += '<div class="value ex-num">없음</div>';
+    h += '<div class="ex-note">모두 사용했어요 ✓</div>';
+    h += '<div class="ex-date">' + fmtYMD(end) + '까지</div>';
+    h += '<div class="ex-dday">' + dday + '</div>';
+    return h + '</div>';
   }
 
 
@@ -1149,9 +1225,10 @@ function loadAll(callback, onError) {
     var annual = info[COL_INFO.annual] || '0';
     var leave = leaveInfo(hireDate, monthly);
     var monthlyWarn = !!(leave && leave.monthlyOverdue);
-    html += '<div class="stat-grid">';
-    html += '<div class="stat' + (monthlyWarn ? ' stat-warn' : '') + '"><div class="label">잔여 월차</div><div class="value">' + escapeHtml(monthly) + '</div>' + (monthlyWarn ? '<div class="stat-flag">기한 경과</div>' : '') + '</div>';
+    html += '<div class="stat-grid three">';
+    html += '<div class="stat' + (monthlyWarn ? ' stat-warn' : '') + '"><div class="label">잔여 월차</div><div class="value">' + escapeHtml(monthly) + '</div>' + (monthlyWarn ? '<div class="stat-flag"><span class="stat-flag-top">기한 경과 · 소멸</span><span class="stat-flag-date">' + fmtYMD(leave.monthlyEnd) + '</span><span class="stat-flag-ask">관리자에게 문의</span></div>' : '') + '</div>';
     html += '<div class="stat"><div class="label">잔여 연차</div><div class="value">' + escapeHtml(annual) + '</div></div>';
+    html += expireCardHtml(leave, monthly, annual);
     html += '</div>';
     if (hireDate) html += '<div class="meta">입사일: ' + escapeHtml(hireDate) + '</div>';
     html += leaveGuideHtml(leave, monthly);
